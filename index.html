@@ -19,7 +19,7 @@
         <div class="brand-seal">史</div>
         <div class="brand-text">
           <h1 id="dataset-title">史料人物事件图谱</h1>
-          <span id="dataset-stats" class="stats-pill">加载中...</span>
+          <span id="dataset-stats" class="stats-pill">尚未加载数据</span>
         </div>
       </div>
 
@@ -55,7 +55,21 @@
           <input id="file-import" type="file" accept=".json,application/json" hidden />
         </label>
 
-        <button id="reset-data-btn" class="btn btn-ghost" title="恢复内置示例数据">重置</button>
+        <!-- TODO: 替换为实际的教程与 GitHub 仓库链接 -->
+        <a
+          class="btn btn-outline"
+          href="https://example.com/tutorial-placeholder"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="查看如何用 AI 生成对应数据结构"
+        >生成教程</a>
+        <a
+          class="btn btn-ghost"
+          href="https://github.com/your-username/history-graph-explorer"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="GitHub 仓库"
+        >GitHub</a>
       </div>
     </header>
 
@@ -91,6 +105,21 @@
       <div class="center-stage">
         <div class="graph-wrapper">
           <div id="graph-container"></div>
+          <div id="empty-state" class="empty-overlay">
+            <div class="empty-card">
+              <div class="empty-seal">史</div>
+              <h2>尚未加载史料数据包</h2>
+              <p>请导入由 AI 智能体整理的 JSON 数据文件，即可开始探索人物关系、事件串联与史料溯源。</p>
+              <div class="empty-actions">
+                <label class="btn btn-primary" for="file-import">选择 JSON 文件导入</label>
+              </div>
+              <div class="empty-links">
+                <!-- TODO: 替换为实际的教程与 GitHub 仓库链接 -->
+                <a href="https://example.com/tutorial-placeholder" target="_blank" rel="noopener noreferrer">📖 如何生成对应数据结构（教程链接占位）</a>
+                <a href="https://github.com/your-username/history-graph-explorer" target="_blank" rel="noopener noreferrer">⭐ GitHub 仓库（链接占位）</a>
+              </div>
+            </div>
+          </div>
           <div class="graph-hint">
             <span>● 圆形：人物</span>
             <span>◆ 菱形：事件</span>
@@ -131,8 +160,6 @@
     </main>
   </div>
 
-  <!-- 离线/file:// 协议兜底数据 -->
-  <script src="data/sample-data.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

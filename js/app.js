@@ -39,7 +39,7 @@
     clearPathBtn: document.getElementById('clear-path-btn'),
     pathResultText: document.getElementById('path-result-text'),
     fileImport: document.getElementById('file-import'),
-    resetDataBtn: document.getElementById('reset-data-btn'),
+    emptyState: document.getElementById('empty-state'),
     yearMinInput: document.getElementById('year-min-input'),
     yearMaxInput: document.getElementById('year-max-input'),
     defaultTimeBtn: document.getElementById('default-time-btn'),
@@ -98,28 +98,13 @@
     });
   }
 
-  async function loadInitialData() {
-    try {
-      const resp = await fetch('./data/sample-data.json');
-      if (resp.ok) {
-        const json = await resp.json();
-        applyDataset(json);
-        return;
-      }
-    } catch (_) {
-      // file:// 协议下 fetch 可能被 CORS 拦截，自动回退到 sample-data.js
-    }
-    if (window.DEFAULT_HISTORY_DATA) {
-      applyDataset(window.DEFAULT_HISTORY_DATA);
-    } else {
-      alert('无法加载示例数据，请通过“导入 JSON”加载数据包。');
-    }
-  }
-
   function applyDataset(rawData) {
     if (!rawData || !rawData.persons || !rawData.events) {
       alert('JSON 格式不符合规范：必须包含 persons 和 events 对象。');
       return;
+    }
+    if (els.emptyState) {
+      els.emptyState.classList.add('hidden');
     }
     state.data = {
       meta: rawData.meta || { title: '未命名史料图谱' },
@@ -1277,14 +1262,8 @@
       reader.readAsText(file, 'utf-8');
       e.target.value = '';
     });
-
-    // 重置示例数据
-    els.resetDataBtn.addEventListener('click', () => {
-      loadInitialData();
-    });
   }
 
   initChart();
   bindEvents();
-  loadInitialData();
 })();
