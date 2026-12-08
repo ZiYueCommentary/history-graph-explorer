@@ -76,17 +76,21 @@
     }
     state.chart = window.echarts.init(els.graphContainer);
     state.chart.on('click', (params) => {
-      if (params.dataType === 'node') {
-        const node = params.data;
-        state.selectedId = node.id;
-        if (node.nodeKind === 'person') {
-          renderPersonDetail(node.id);
-        } else if (node.nodeKind === 'event') {
-          renderEventDetail(node.id);
-        }
-        renderTimeline();
-      } else if (params.dataType === 'edge') {
+      if (params.dataType === 'edge') {
         renderEdgeDetail(params.data);
+        return;
+      }
+      const node = params.data;
+      if (!node) return;
+      if (node.nodeKind === 'person') {
+        const pid = node.personId || node.id;
+        state.selectedId = pid;
+        renderPersonDetail(pid);
+        renderTimeline();
+      } else if (node.nodeKind === 'event') {
+        state.selectedId = node.id;
+        renderEventDetail(node.id);
+        renderTimeline();
       }
     });
     window.addEventListener('resize', () => {
@@ -345,9 +349,207 @@
     renderRangeAxis();
   }
 
+  function detectMonarchForFaction(factionPersons) {
+    const relations = Object.values(state.data.relations || {});
+    let bestPerson = null;
+    let bestScore = 0;
+
+    factionPersons.forEach((p) => {
+      let score = 0;
+      const text = [
+        ...(p.attributes?.titles || []),
+        ...(p.aliases || []),
+        p.summary || ''
+      ].join(' ');
+      if (/皇帝|大帝/.test(text)) score += 12;
+      else if (/王|太祖|先主|主公/.test(text)) score += 8;
+
+      relations.forEach((r) => {
+        if (r.source === p.id && /君臣|主/.test(r.label || '')) score += 2;
+      });
+
+      if (score > bestScore) {
+        bestScore = score;
+        bestPerson = p;
+      }
+    });
+
+    return bestScore > 0 ? bestPerson : null;
+  }
+
+  function renderMindMap(persons) {
+    const relations = Object.values(state.data.relations || {});
+    const kinshipRegex = /父|母|子|女|兄|弟|妹|姐|宗|亲|妻|夫|配|族|叔|伯|侄|甥/;
+
+    const byFaction = new Map();
+    persons.forEach((p) => {
+      const f = p.faction || '其他';
+      if (!byFaction.has(f)) byFaction.set(f, []);
+      byFaction.get(f).push(p);
+    });
+
+    const factionChildren = [];
+    byFaction.forEach((factionPersons, faction) => {
+      const color = state.factionColorMap[faction] || '#9b2c2c';
+      const monarch = detectMonarchForFaction(factionPersons);
+
+      const makePersonNode = (p, relLabel) => ({
+        name: relLabel ? `${p.name}（${relLabel}）` : p.name,
+        nodeKind: 'person',
+        personId: p.id,
+        relationLabel: relLabel || '',
+        itemStyle: { color, borderColor: '#fff', borderWidth: 1.5 },
+        label: { fontSize: 12, fontWeight: 500, color: '#1f2937' }
+      });
+
+      if (!monarch) {
+        factionChildren.push({
+          name: `${faction}（${factionPersons.length}人）`,
+          itemStyle: { color, borderColor: color },
+          label: { fontSize: 13, fontWeight: 700, color },
+          children: factionPersons.map((p) => makePersonNode(p, ''))
+        });
+        return;
+      }
+
+      const kinshipNodes = [];
+      const retainerNodes = [];
+      const otherNodes = [];
+
+      factionPersons.forEach((p) => {
+        if (p.id === monarch.id) return;
+        const rel = relations.find(
+          (r) =>
+            (r.source === monarch.id && r.target === p.id) ||
+            (r.target === monarch.id && r.source === p.id)
+        );
+        if (rel && kinshipRegex.test(rel.label || '')) {
+          kinshipNodes.push(makePersonNode(p, rel.label));
+        } else if (rel) {
+          retainerNodes.push(makePersonNode(p, rel.label));
+        } else {
+          otherNodes.push(makePersonNode(p, '同属'));
+        }
+      });
+
+      const monarchChildren = [];
+      if (kinshipNodes.length) {
+        monarchChildren.push({
+          name: `血缘 / 宗亲（${kinshipNodes.length}）`,
+          itemStyle: { color: '#b45309', borderColor: '#b45309' },
+          label: { fontSize: 12, fontWeight: 600, color: '#92400e' },
+          children: kinshipNodes
+        });
+      }
+      if (retainerNodes.length) {
+        monarchChildren.push({
+          name: `臣属 / 辅佐（${retainerNodes.length}）`,
+          itemStyle: { color: '#1d4ed8', borderColor: '#1d4ed8' },
+          label: { fontSize: 12, fontWeight: 600, color: '#1e40af' },
+          children: retainerNodes
+        });
+      }
+      if (otherNodes.length) {
+        monarchChildren.push({
+          name: `其他所属（${otherNodes.length}）`,
+          itemStyle: { color: '#6b7280', borderColor: '#6b7280' },
+          label: { fontSize: 12, fontWeight: 600, color: '#4b5563' },
+          children: otherNodes
+        });
+      }
+
+      factionChildren.push({
+        name: `${faction}（主：${monarch.name}）`,
+        itemStyle: { color, borderColor: color },
+        label: { fontSize: 13, fontWeight: 700, color },
+        children: [
+          {
+            name: `${monarch.name}（君主）`,
+            nodeKind: 'person',
+            personId: monarch.id,
+            itemStyle: { color, borderColor: '#f59e0b', borderWidth: 2 },
+            label: { fontSize: 13, fontWeight: 700, color },
+            children: monarchChildren
+          }
+        ]
+      });
+    });
+
+    const treeData = {
+      name: state.data.meta?.title || '君国人物谱系',
+      itemStyle: { color: '#1f2937', borderColor: '#1f2937' },
+      label: { fontSize: 14, fontWeight: 700, color: '#1f2937' },
+      children: factionChildren
+    };
+
+    state.chart.setOption(
+      {
+        tooltip: {
+          trigger: 'item',
+          triggerOn: 'mousemove',
+          formatter: (params) => {
+            const d = params.data;
+            if (d?.nodeKind === 'person') {
+              const p = state.data.persons[d.personId];
+              if (!p) return escapeHtml(d.name);
+              return `<strong>${escapeHtml(p.name)}</strong>（${escapeHtml(p.faction || '')}）${
+                d.relationLabel ? `<br/>与君主关系：${escapeHtml(d.relationLabel)}` : ''
+              }<br/>别名：${escapeHtml((p.aliases || []).join('、') || '无')}`;
+            }
+            return `<strong>${escapeHtml(d?.name || '')}</strong>`;
+          }
+        },
+        series: [
+          {
+            type: 'tree',
+            data: [treeData],
+            top: '6%',
+            left: '10%',
+            bottom: '6%',
+            right: '18%',
+            layout: 'orthogonal',
+            orient: 'LR',
+            roam: true,
+            symbol: 'circle',
+            symbolSize: 10,
+            initialTreeDepth: 4,
+            expandAndCollapse: true,
+            lineStyle: {
+              color: '#cbd5e1',
+              width: 1.5,
+              curveness: 0.45
+            },
+            label: {
+              position: 'left',
+              verticalAlign: 'middle',
+              align: 'right'
+            },
+            leaves: {
+              label: {
+                position: 'right',
+                verticalAlign: 'middle',
+                align: 'left'
+              }
+            },
+            emphasis: {
+              focus: 'descendant'
+            },
+            animationDuration: 350,
+            animationDurationUpdate: 450
+          }
+        ]
+      },
+      true
+    );
+  }
+
   function renderGraph() {
     if (!state.chart || !state.data) return;
     const { persons, visiblePersonIds, events } = getFilteredData();
+    if (state.mode === 'mindmap') {
+      renderMindMap(persons);
+      return;
+    }
     const hasPath = state.highlightedPathNodes.size > 0;
 
     const nodes = [];
