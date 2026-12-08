@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="如何使用 AI 大模型从史料中抽取并生成史脉图谱所需的 JSON 数据结构" />
+  <title>数据生成教程 · 史脉</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%239b2c2c'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='38' font-family='serif' font-weight='bold'%3E%E5%8F%B2%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    html, body {
+      height: auto;
+      overflow-y: auto;
+    }
+    .tutorial-container {
+      max-width: 880px;
+      margin: 28px auto 60px;
+      padding: 0 20px;
+    }
+    .tutorial-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 28px 32px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+    .tutorial-card h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+    .tutorial-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 18px 0 8px;
+      color: var(--accent);
+    }
+    .tutorial-card p, .tutorial-card li {
+      font-size: 14px;
+      line-height: 1.75;
+      color: #374151;
+    }
+    .tutorial-card ul, .tutorial-card ol {
+      padding-left: 20px;
+      margin: 8px 0;
+    }
+    .step-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #fecaca;
+      border-radius: 999px;
+      padding: 1px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-right: 6px;
+    }
+    .prompt-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .code-block {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 16px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.6;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 440px;
+      overflow-y: auto;
+    }
+    .schema-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    .schema-table th, .schema-table td {
+      border: 1px solid var(--border-color);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .schema-table th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+    }
+    .schema-table code {
+      background: var(--bg-subtle);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 12px;
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-seal">史</div>
+      <div class="brand-text">
+        <h1>史脉 · 数据结构生成教程</h1>
+        <span class="stats-pill">AI 史料抽取与 JSON 规范指南</span>
+      </div>
+    </div>
+    <div class="toolbar-actions">
+      <a class="btn btn-primary" href="index.html">← 返回图谱</a>
+      <!-- TODO: 替换为实际的 GitHub 仓库链接 -->
+      <a class="btn btn-ghost" href="https://github.com/your-username/history-graph-explorer" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </header>
+
+  <main class="tutorial-container">
+    <section class="tutorial-card">
+      <h2>四步将史料转化为交互式图谱</h2>
+      <p>本系统为纯前端静态应用，无需后端数据库。你只需使用任意主流大模型（如 Gemini、Claude、GPT 等）配合下方的系统提示词，即可将古籍、传记或档案整理成前端可直接导入的 JSON 数据包。</p>
+
+      <h3><span class="step-badge">Step 1</span> 准备史料文本</h3>
+      <ul>
+        <li>选取一段主题聚焦的史料（例如《三国志·诸葛亮传》《史记·项羽本纪》或人物年谱片段）。</li>
+        <li>单次输入建议控制在 <strong>2,000–5,000 字</strong> 左右，以减少长文本遗漏，保证实体消歧与原文引证的准确度。</li>
+      </ul>
+
+      <h3><span class="step-badge">Step 2</span> 配置系统提示词（System Prompt）</h3>
+      <p>复制下方完整提示词，粘贴到大模型的 <strong>System Prompt（系统指令）</strong> 或作为对话第一条指令发送，随后将史料文本发送给模型。</p>
+
+      <h3><span class="step-badge">Step 3</span> 保存为 JSON 并导入</h3>
+      <p>将模型返回的 JSON 内容保存为本地文件（例如 <code>data.json</code>），回到 <a href="index.html" style="color:var(--accent);font-weight:600;">图谱主页</a> 点击 <strong>导入 JSON</strong> 即可完成可视化。</p>
+
+      <h3><span class="step-badge">Step 4</span> 分批增量扩展（可选）</h3>
+      <p>若史料较长需要分多章处理，可在下一轮对话中把上一轮生成的 JSON 一并附给模型，提示词已内置“增量整理模式”，模型会自动复用已有 <code>person_id</code> 并追加新事件与冲突记录。</p>
+    </section>
+
+    <section class="tutorial-card">
+      <div class="prompt-header">
+        <h2 style="margin:0;">系统提示词（System Prompt）</h2>
+        <button id="copy-prompt-btn" class="btn btn-primary">一键复制提示词</button>
+      </div>
+      <pre id="prompt-content" class="code-block">你是一位严谨的历史文献学与知识图谱整理专家。你的任务是阅读用户提供的史料文本，从中抽取人物、历史事件、静态人物关系以及史料异同，并严格按照指定的 JSON 数据结构输出，以便前端可视化系统直接加载。
+
+## 核心原则（必须严格遵守）
+
+1. **严禁编造（Anti-Hallucination）**：
+   - 所有事件、人物属性和关系必须有史料原文依据。
+   - 每个 `event` 的 `citations` 和每条 `relation` 的 `citation` 必须包含来自输入文本或明确可考正史的原文摘录（`quote`）与出处（`source`）。如果原文未提及某项信息，宁可留空或填 `null`，绝不凭空补全。
+
+2. **实体消歧（Entity Resolution）**：
+   - 史料中同一人物常以本名、字、号、谥号、庙号、官职、封爵或尊称（如“先主”“太祖”“孔明”“曹公”）出现。
+   - 你必须将同一人物归并到同一个 `person_id` 下，在 `name` 中填写最通用的规范姓名，将所有其他称呼收入 `aliases` 数组，并在具体事件的 `participants[].alias_used` 中保留该史料片段实际使用的称呼。
+
+3. **以事件为枢纽串联人物**：
+   - 优先通过 `events` 将相关人物串联起来，在 `participants` 中明确每个人的 `person_id`、`role`（如：主帅、策士、访客、促盟者）和 `alias_used`。
+   - 仅将长期稳定的背景关系（如父子、配偶、义兄弟、君臣、师承、同僚）写入 `relations`。
+
+4. **时间规范化与排序键（`sort_key`）**：
+   - `time.raw`：保留史料原始纪年表述（如“建安十二年冬（207年）”）。
+   - `time.year`：换算为公元纪年整数（公元前用负数，如公元前 202 年填 `-202`）；若跨多年可取关键年份或结束年份。
+   - `time.sort_key`：用于前端时间轴排序的整数，格式建议为 `YYYYMMDD`（公元前加负号）；若仅知年份，月日补 `0000`（如 `207 年冬` 可填 `2071100`，`184 年` 填 `1840000`）。
+   - `time.precision`：取值为 `"day" | "month" | "year" | "approximate"`。
+
+5. **保留史料冲突（Conflicts）**：
+   - 当不同史料对同一事件的时间、地点、死因或人物角色记载相左时，不要擅自覆盖，而是写入 `conflicts` 数组，并列各方 `claim` 与 `source`，必要时在 `note` 中简述缘由。
+
+6. **引用完整性与双向索引**：
+   - `events[].participants[].person_id`、`relations[].source/target`、`conflicts[].target_id` 引用的 ID 必须在 `persons` 或 `events` 中真实存在。
+   - `persons[id].event_ids` 和 `persons[id].relation_ids` 必须与 `events` 和 `relations` 中的关联保持一致。
+
+## 输出 JSON 结构规范
+
+请**仅输出合法的 JSON**（不要在 JSON 外包裹多余的解释文字；如需使用代码块，请使用 ` ```json `）。顶层必须包含 `meta`、`persons`、`events`、`relations`、`conflicts` 五个字段：
+
+{
+  "meta": {
+    "title": "数据集标题（如：史记·项羽本纪人物事件图谱）",
+    "description": "一句话说明史料来源与整理范围",
+    "generated_at": "YYYY-MM-DD",
+    "time_range": {
+      "min_year": 184,
+      "max_year": 234
+    }
+  },
+  "persons": {
+    "p_example": {
+      "id": "p_example",
+      "name": "规范姓名",
+      "aliases": ["字", "号", "谥号", "史料中出现的官职或别称"],
+      "era": "朝代与阵营（如：汉末三国 · 蜀汉）",
+      "birth_year": 181,
+      "death_year": 234,
+      "faction": "所属阵营或分类（用于前端分组着色）",
+      "summary": "简明生平与在当前史料中的核心脉络（1-2句话）",
+      "attributes": {
+        "origin": "籍贯（不详可填 null）",
+        "titles": ["历任主要官职或爵位"]
+      },
+      "event_ids": ["e_example"],
+      "relation_ids": ["r_example"]
+    }
+  },
+  "events": {
+    "e_example": {
+      "id": "e_example",
+      "title": "事件名称",
+      "type": "battle | political_meeting | alliance | campaign | policy | personal | other",
+      "time": {
+        "raw": "原始纪年表述",
+        "year": 207,
+        "sort_key": 2071100,
+        "precision": "approximate"
+      },
+      "location": "事件发生地点",
+      "summary": "事件经过与历史影响摘要",
+      "participants": [
+        {
+          "person_id": "p_example",
+          "role": "在该事件中的角色",
+          "alias_used": "史料原文对该人物的称呼"
+        }
+      ],
+      "citations": [
+        {
+          "source": "史料出处（书名·篇目/卷次）",
+          "quote": "原文关键引文",
+          "confidence": "high | medium | low"
+        }
+      ]
+    }
+  },
+  "relations": {
+    "r_example": {
+      "id": "r_example",
+      "source": "p_person_a",
+      "target": "p_person_b",
+      "label": "关系标签（如：父子、君臣、师徒、敌对）",
+      "citation": "出处：原文简引"
+    }
+  },
+  "conflicts": [
+    {
+      "target_id": "e_example",
+      "field": "存在争议的字段名（如 location / year / cause_of_death）",
+      "claims": [
+        { "claim": "说法一", "source": "出处一" },
+        { "claim": "说法二", "source": "出处二" }
+      ],
+      "note": "简短考辨按语"
+    }
+  ]
+}
+
+## 增量整理模式（当用户分批提供史料时）
+如果用户在对话中先提供了已有 JSON，并要求继续补充新史料：
+1. 优先复用已有 `person_id`，若识别出新别名则追加到 `aliases`。
+2. 为新事件分配不冲突的 `e_*` ID，并同步更新相关人物的 `event_ids`。
+3. 如发现新旧史料存在矛盾，保留原有记载并在 `conflicts` 中新增一条冲突记录。
+4. 输出合并更新后的完整 JSON。</pre>
+    </section>
+
+    <section class="tutorial-card">
+      <h2>JSON 顶层结构速查</h2>
+      <table class="schema-table">
+        <thead>
+          <tr>
+            <th>字段</th>
+            <th>类型</th>
+            <th>前端用途说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>meta</code></td>
+            <td>Object</td>
+            <td>数据集标题与整体时间跨度（<code>time_range.min_year</code> / <code>max_year</code>），用于初始化时间区间轴。</td>
+          </tr>
+          <tr>
+            <td><code>persons</code></td>
+            <td>Object (Map)</td>
+            <td>以 <code>person_id</code> 为键的字典；<code>faction</code> 用于阵营分组着色与过滤，<code>aliases</code> 用于别名模糊检索。</td>
+          </tr>
+          <tr>
+            <td><code>events</code></td>
+            <td>Object (Map)</td>
+            <td>以 <code>event_id</code> 为键的字典；通过 <code>participants</code> 串联人物，<code>time.sort_key</code> 决定时间轴顺序，<code>citations</code> 展示原文引证。</td>
+          </tr>
+          <tr>
+            <td><code>relations</code></td>
+            <td>Object (Map)</td>
+            <td>人物间的长期背景关系（如父子、君臣、义兄弟），用于<strong>人物关系网</strong>与<strong>君国思维导图</strong>中的血缘/臣属分类。</td>
+          </tr>
+          <tr>
+            <td><code>conflicts</code></td>
+            <td>Array</td>
+            <td>记录不同史料对同一事件的矛盾说法，在右侧溯源抽屉中高亮提示。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById('copy-prompt-btn').addEventListener('click', async () => {
+      const text = document.getElementById('prompt-content').textContent;
+      const btn = document.getElementById('copy-prompt-btn');
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = '已复制到剪贴板 ✓';
+        setTimeout(() => { btn.textContent = '一键复制提示词'; }, 2000);
+      } catch (_) {
+        const range = document.createRange();
+        range.selectNodeContents(document.getElementById('prompt-content'));
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        alert('已全选提示词，请按 Ctrl+C / Cmd+C 复制。');
+      }
+    });
+  </script>
+</body>
+</html>
