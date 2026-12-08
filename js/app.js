@@ -42,9 +42,15 @@
     resetDataBtn: document.getElementById('reset-data-btn'),
     yearMinInput: document.getElementById('year-min-input'),
     yearMaxInput: document.getElementById('year-max-input'),
-    yearMinRange: document.getElementById('year-min-range'),
-    yearMaxRange: document.getElementById('year-max-range'),
-    resetTimeBtn: document.getElementById('reset-time-btn'),
+    defaultTimeBtn: document.getElementById('default-time-btn'),
+    fullTimeBtn: document.getElementById('full-time-btn'),
+    timeWindowBadge: document.getElementById('time-window-badge'),
+    rangeAxis: document.getElementById('range-axis'),
+    rangeWindow: document.getElementById('range-window'),
+    handleMin: document.getElementById('handle-min'),
+    handleMax: document.getElementById('handle-max'),
+    rangeDots: document.getElementById('range-dots'),
+    rangeTicks: document.getElementById('range-ticks'),
     factionFilters: document.getElementById('faction-filters'),
     graphContainer: document.getElementById('graph-container'),
     timelineCount: document.getElementById('timeline-count'),
@@ -134,8 +140,9 @@
     const maxY = state.data.meta.time_range?.max_year ?? (years.length ? Math.max(...years) : 2026);
     state.dataMinYear = minY;
     state.dataMaxYear = maxY;
-    state.yearMin = minY;
-    state.yearMax = maxY;
+    const [initMin, initMax] = getDefaultTimeWindow(minY, maxY);
+    state.yearMin = initMin;
+    state.yearMax = initMax;
     syncTimeControls();
 
     // 阵营提取与配色
@@ -155,15 +162,25 @@
     resetDetailPanel();
   }
 
+  function getDefaultTimeWindow(minY, maxY) {
+    if (maxY <= minY) return [minY, maxY];
+    const span = Math.max(10, Math.round((maxY - minY) * 0.45));
+    return [minY, Math.min(maxY, minY + span)];
+  }
+
+  function isFullTimeRange() {
+    return state.yearMin <= state.dataMinYear && state.yearMax >= state.dataMaxYear;
+  }
+
   function syncTimeControls() {
-    [els.yearMinRange, els.yearMaxRange].forEach((slider) => {
-      slider.min = state.dataMinYear;
-      slider.max = state.dataMaxYear;
-    });
     els.yearMinInput.value = state.yearMin;
     els.yearMaxInput.value = state.yearMax;
-    els.yearMinRange.value = state.yearMin;
-    els.yearMaxRange.value = state.yearMax;
+    const full = isFullTimeRange();
+    els.timeWindowBadge.textContent = full
+      ? '全部时间（完整关系）'
+      : `当前时间窗：${state.yearMin}–${state.yearMax} 年`;
+    els.timeWindowBadge.classList.toggle('full', full);
+    renderRangeAxis();
   }
 
   function renderFactionFilters() {
@@ -237,27 +254,95 @@
   }
 
   function getFilteredData() {
-    const persons = Object.values(state.data.persons).filter((p) =>
+    const factionPersons = Object.values(state.data.persons).filter((p) =>
       state.activeFactions.has(p.faction || '其他')
     );
-    const visiblePersonIds = new Set(persons.map((p) => p.id));
+    const factionPersonIds = new Set(factionPersons.map((p) => p.id));
 
     const events = Object.values(state.data.events)
       .filter((e) => {
         const y = e.time?.year;
         const inTime = typeof y !== 'number' || (y >= state.yearMin && y <= state.yearMax);
         if (!inTime) return false;
-        // 至少有一位参与者在可见阵营中
-        return (e.participants || []).some((pt) => visiblePersonIds.has(pt.person_id));
+        return (e.participants || []).some((pt) => factionPersonIds.has(pt.person_id));
       })
       .sort((a, b) => (a.time?.sort_key ?? a.time?.year ?? 0) - (b.time?.sort_key ?? b.time?.year ?? 0));
 
+    // 默认时间窗下仅显示当前时间窗内活跃的人物与关系，不展示全部时间下的完整关系
+    let persons = factionPersons;
+    if (!isFullTimeRange()) {
+      const activeInWindow = new Set();
+      events.forEach((e) => {
+        (e.participants || []).forEach((pt) => {
+          if (factionPersonIds.has(pt.person_id)) {
+            activeInWindow.add(pt.person_id);
+          }
+        });
+      });
+      persons = factionPersons.filter((p) => activeInWindow.has(p.id));
+    }
+    const visiblePersonIds = new Set(persons.map((p) => p.id));
+
     return { persons, visiblePersonIds, events };
+  }
+
+  function renderRangeAxis() {
+    if (!state.data || !els.rangeAxis) return;
+    const minY = state.dataMinYear;
+    const maxY = state.dataMaxYear;
+    const span = Math.max(1, maxY - minY);
+    const leftPct = ((state.yearMin - minY) / span) * 100;
+    const rightPct = ((state.yearMax - minY) / span) * 100;
+
+    els.rangeWindow.style.left = `${Math.max(0, Math.min(100, leftPct))}%`;
+    els.rangeWindow.style.width = `${Math.max(2, Math.min(100 - leftPct, rightPct - leftPct))}%`;
+
+    // 渲染事件刻度点
+    els.rangeDots.innerHTML = '';
+    Object.values(state.data.events).forEach((e) => {
+      const y = e.time?.year;
+      if (typeof y !== 'number') return;
+      const pct = ((y - minY) / span) * 100;
+      const inRange = y >= state.yearMin && y <= state.yearMax;
+      const dot = document.createElement('div');
+      dot.className = `range-dot ${inRange ? 'in-range' : ''} ${state.selectedId === e.id ? 'selected' : ''}`;
+      dot.style.left = `${pct}%`;
+      dot.title = `${e.time?.raw || y} · ${e.title}`;
+      dot.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        if (!inRange) {
+          state.yearMin = Math.min(state.yearMin, y);
+          state.yearMax = Math.max(state.yearMax, y);
+          syncTimeControls();
+          renderAll();
+        }
+        state.selectedId = e.id;
+        renderEventDetail(e.id);
+        renderTimeline();
+        renderRangeAxis();
+        focusNodeInChart(e.id);
+      });
+      els.rangeDots.appendChild(dot);
+    });
+
+    // 渲染年份刻度标签
+    els.rangeTicks.innerHTML = '';
+    const tickCount = 5;
+    for (let i = 0; i < tickCount; i++) {
+      const pct = (i / (tickCount - 1)) * 100;
+      const yearVal = Math.round(minY + (span * i) / (tickCount - 1));
+      const tick = document.createElement('span');
+      tick.className = 'range-tick';
+      tick.style.left = `${pct}%`;
+      tick.textContent = `${yearVal}年`;
+      els.rangeTicks.appendChild(tick);
+    }
   }
 
   function renderAll() {
     renderGraph();
     renderTimeline();
+    renderRangeAxis();
   }
 
   function renderGraph() {
@@ -828,8 +913,34 @@
           const id = el.getAttribute('data-id');
           state.selectedId = id;
           els.searchResults.classList.add('hidden');
-          if (kind === 'person') renderPersonDetail(id);
-          else renderEventDetail(id);
+          // 若搜索目标不在当前时间窗内，自动扩展时间窗以使其在图谱中可见
+          if (kind === 'event') {
+            const y = state.data.events[id]?.time?.year;
+            if (typeof y === 'number' && (y < state.yearMin || y > state.yearMax)) {
+              state.yearMin = Math.min(state.yearMin, y);
+              state.yearMax = Math.max(state.yearMax, y);
+              syncTimeControls();
+              renderAll();
+            }
+            renderEventDetail(id);
+          } else {
+            const { visiblePersonIds } = getFilteredData();
+            if (!visiblePersonIds.has(id)) {
+              const pEvents = (state.data.persons[id]?.event_ids || [])
+                .map((eid) => state.data.events[eid]?.time?.year)
+                .filter((y) => typeof y === 'number');
+              if (pEvents.length) {
+                state.yearMin = Math.min(state.yearMin, Math.min(...pEvents));
+                state.yearMax = Math.max(state.yearMax, Math.max(...pEvents));
+              } else {
+                state.yearMin = state.dataMinYear;
+                state.yearMax = state.dataMaxYear;
+              }
+              syncTimeControls();
+              renderAll();
+            }
+            renderPersonDetail(id);
+          }
           renderTimeline();
           focusNodeInChart(id);
         });
@@ -844,34 +955,82 @@
 
     // 时间过滤联动
     const updateTimeFromInputs = () => {
-      const minV = Number(els.yearMinInput.value);
-      const maxV = Number(els.yearMaxInput.value);
+      const minV = Math.max(state.dataMinYear, Number(els.yearMinInput.value));
+      const maxV = Math.min(state.dataMaxYear, Number(els.yearMaxInput.value));
       state.yearMin = Math.min(minV, maxV);
       state.yearMax = Math.max(minV, maxV);
-      els.yearMinRange.value = state.yearMin;
-      els.yearMaxRange.value = state.yearMax;
+      syncTimeControls();
       renderAll();
     };
     els.yearMinInput.addEventListener('change', updateTimeFromInputs);
     els.yearMaxInput.addEventListener('change', updateTimeFromInputs);
 
-    els.yearMinRange.addEventListener('input', () => {
-      const v = Number(els.yearMinRange.value);
-      state.yearMin = Math.min(v, state.yearMax);
-      els.yearMinInput.value = state.yearMin;
+    els.defaultTimeBtn.addEventListener('click', () => {
+      const [initMin, initMax] = getDefaultTimeWindow(state.dataMinYear, state.dataMaxYear);
+      state.yearMin = initMin;
+      state.yearMax = initMax;
+      syncTimeControls();
       renderAll();
     });
-    els.yearMaxRange.addEventListener('input', () => {
-      const v = Number(els.yearMaxRange.value);
-      state.yearMax = Math.max(v, state.yearMin);
-      els.yearMaxInput.value = state.yearMax;
-      renderAll();
-    });
-    els.resetTimeBtn.addEventListener('click', () => {
+
+    els.fullTimeBtn.addEventListener('click', () => {
       state.yearMin = state.dataMinYear;
       state.yearMax = state.dataMaxYear;
       syncTimeControls();
       renderAll();
+    });
+
+    // 时间区间时间轴拖拽交互
+    let dragMode = null; // 'min' | 'max' | 'move'
+    let dragStartX = 0;
+    let dragInitMin = 0;
+    let dragInitMax = 0;
+
+    const startDrag = (mode, e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      dragMode = mode;
+      dragStartX = e.clientX;
+      dragInitMin = state.yearMin;
+      dragInitMax = state.yearMax;
+      document.addEventListener('pointermove', onDragMove);
+      document.addEventListener('pointerup', onDragEnd);
+    };
+
+    const onDragMove = (e) => {
+      if (!dragMode || !els.rangeAxis) return;
+      const rect = els.rangeAxis.getBoundingClientRect();
+      if (rect.width <= 0) return;
+      const totalSpan = Math.max(1, state.dataMaxYear - state.dataMinYear);
+      const deltaYears = Math.round(((e.clientX - dragStartX) / rect.width) * totalSpan);
+
+      if (dragMode === 'min') {
+        state.yearMin = Math.max(state.dataMinYear, Math.min(dragInitMax - 1, dragInitMin + deltaYears));
+      } else if (dragMode === 'max') {
+        state.yearMax = Math.min(state.dataMaxYear, Math.max(dragInitMin + 1, dragInitMax + deltaYears));
+      } else if (dragMode === 'move') {
+        const winSpan = dragInitMax - dragInitMin;
+        let nextMin = dragInitMin + deltaYears;
+        if (nextMin < state.dataMinYear) nextMin = state.dataMinYear;
+        if (nextMin + winSpan > state.dataMaxYear) nextMin = state.dataMaxYear - winSpan;
+        state.yearMin = nextMin;
+        state.yearMax = nextMin + winSpan;
+      }
+      syncTimeControls();
+      renderAll();
+    };
+
+    const onDragEnd = () => {
+      dragMode = null;
+      document.removeEventListener('pointermove', onDragMove);
+      document.removeEventListener('pointerup', onDragEnd);
+    };
+
+    els.handleMin.addEventListener('pointerdown', (e) => startDrag('min', e));
+    els.handleMax.addEventListener('pointerdown', (e) => startDrag('max', e));
+    els.rangeWindow.addEventListener('pointerdown', (e) => {
+      if (e.target === els.handleMin || e.target === els.handleMax) return;
+      startDrag('move', e);
     });
 
     // 导入 JSON

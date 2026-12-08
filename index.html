@@ -77,9 +77,8 @@
         <span class="time-sep">—</span>
         <input id="year-max-input" type="number" class="year-input" />
         <span class="unit">年</span>
-        <input id="year-min-range" type="range" class="range-slider" />
-        <input id="year-max-range" type="range" class="range-slider" />
-        <button id="reset-time-btn" class="btn btn-ghost btn-xs">全部时间</button>
+        <button id="default-time-btn" class="btn btn-outline btn-xs" title="恢复默认初始时间窗">初始窗口</button>
+        <button id="full-time-btn" class="btn btn-ghost btn-xs" title="展开全部时间下的完整关系">全部时间</button>
       </div>
       <div id="faction-filters" class="faction-filters"></div>
     </section>
@@ -96,11 +95,23 @@
           </div>
         </div>
 
-        <!-- 底部时序事件轴 -->
+        <!-- 底部时序事件轴（含时间区间滑块轴 + 事件卡片） -->
         <section class="timeline-panel">
           <div class="timeline-header">
-            <h2>时序事件轴</h2>
+            <div class="timeline-title-group">
+              <h2>时序事件轴</h2>
+              <span id="time-window-badge" class="window-badge"></span>
+            </div>
             <span id="timeline-count" class="timeline-count">0 件史事</span>
+          </div>
+          <div id="range-axis" class="range-axis" aria-label="时间区间时间轴">
+            <div class="range-track-bg"></div>
+            <div id="range-window" class="range-window" title="拖动可平移时间区间">
+              <div id="handle-min" class="range-handle handle-left" title="拖动调整起始年份"></div>
+              <div id="handle-max" class="range-handle handle-right" title="拖动调整结束年份"></div>
+            </div>
+            <div id="range-dots" class="range-dots"></div>
+            <div id="range-ticks" class="range-ticks"></div>
           </div>
           <div id="timeline-track" class="timeline-track"></div>
         </section>
