@@ -1,0 +1,1787 @@
+{
+  "meta": {
+    "title": "春秋经传集解·僖下第七（僖公二十七年至三十三年）人物事件图谱",
+    "description": "基于《春秋经传集解·僖下第七》文本（鲁僖公二十七年至三十三年，公元前633年—前627年）抽取的核心人物、历史事件、静态关系及经传异同。",
+    "generated_at": "2026-12-07",
+    "time_range": {
+      "min_year": -633,
+      "max_year": -627
+    }
+  },
+  "persons": {
+    "p_jin_wengong": {
+      "id": "p_jin_wengong",
+      "name": "重耳",
+      "aliases": ["晋侯", "晋文公", "晋君", "文公", "叔父"],
+      "era": "春秋 · 晋国",
+      "birth_year": null,
+      "death_year": -628,
+      "faction": "晋国",
+      "summary": "晋国国君，被庐搜阅作三军，于城濮之战大败楚军，践土会盟受周王策命为侯伯，定霸中原，僖公三十二年冬卒。",
+      "attributes": {
+        "origin": null,
+        "titles": ["晋侯", "侯伯"]
+      },
+      "event_ids": [
+        "e_633_beilu",
+        "e_632_qincao_fawei",
+        "e_632_rucao",
+        "e_632_chengpu",
+        "e_632_jiantu",
+        "e_632_wen_hui",
+        "e_630_weizheng",
+        "e_628_jin_wen_death"
+      ],
+      "relation_ids": [
+        "r_01",
+        "r_02",
+        "r_03",
+        "r_04",
+        "r_05"
+      ]
+    },
+    "p_chu_chengwang": {
+      "id": "p_chu_chengwang",
+      "name": "楚成王",
+      "aliases": ["楚子", "楚君", "王"],
+      "era": "春秋 · 楚国",
+      "birth_year": null,
+      "death_year": null,
+      "faction": "楚国",
+      "summary": "楚国国君，率诸侯围宋；城濮战前欲退兵避晋，仅少与子玉师；战败后责令子玉自杀，后又听信太子商臣谗言杀子上。",
+      "attributes": {
+        "origin": null,
+        "titles": ["楚子", "楚王"]
+      },
+      "event_ids": [
+        "e_633_weisong",
+        "e_632_chengpu",
+        "e_627_zishang_death"
+      ],
+      "relation_ids": [
+        "r_06",
+        "r_07",
+        "r_08"
+      ]
+    },
+    "p_ziyu": {
+      "id": "p_ziyu",
+      "name": "成得臣",
+      "aliases": ["子玉", "得臣", "令尹"],
+      "era": "春秋 · 楚国",
+      "birth_year": null,
+      "death_year": -632,
+      "faction": "楚国",
+      "summary": "楚国令尹，刚而无礼，治兵鞭贯士卒；不听楚王劝阻执意追击晋师，于城濮之战大败，还至连谷自杀。",
+      "attributes": {
+        "origin": null,
+        "titles": ["令尹"]
+      },
+      "event_ids": [
+        "e_633_weisong",
+        "e_632_chengpu"
+      ],
+      "relation_ids": [
+        "r_06"
+      ]
+    },
+    "p_ziwen": {
+      "id": "p_ziwen",
+      "name": "斗谷於菟",
+      "aliases": ["子文"],
+      "era": "春秋 · 楚国",
+      "birth_year": null,
+      "death_year": null,
+      "faction": "楚国",
+      "summary": "楚国前任令尹，举荐子玉继任；治兵于睽终朝而毕、不戮一人，受蔿贾批评举人不慎。",
+      "attributes": {
+        "origin": null,
+        "titles": ["令尹"]
+      },
+      "event_ids": [
+        "e_633_weisong"
+      ],
+      "relation_ids": []
+    },
+    "p_weijia": {
+      "id": "p_weijia",
+      "name": "蔿贾",
+      "aliases": ["孙伯", "大孙伯"],
+      "era": "春秋 · 楚国",
+      "birth_year": null,
+      "death_year": null,
+      "faction": "楚国",
+      "summary": "楚国大夫，年少时即预言子玉刚而无礼必败国；城濮战后止子玉先死，泜水对峙时劝子上勿半渡而击。",
+      "attributes": {
+        "origin": null,
+        "titles": ["大夫"]
+      },
+      "event_ids": [
+        "e_633_weisong",
+        "e_632_chengpu",
+        "e_627_zishang_death"
+      ],
+      "relation_ids": []
+    },
+    "p_xianzhen": {
+      "id": "p_xianzhen",
+      "name": "先轸",
+      "aliases": ["原轸"],
+      "era": "春秋 · 晋国",
+      "birth_year": null,
+      "death_year": -627,
+      "faction": "晋国",
+      "summary": "晋国名将与谋臣，初佐下军，郤縠卒后升任中军帅；定计执曹伯、拘宛春以激怒楚军，破楚于城濮，又力主殽之战歼灭秦军；因怒唾襄公无礼，于箕之战免胄入狄师战死。",
+      "attributes": {
+        "origin": null,
+        "titles": ["下军佐", "中军帅"]
+      },
+      "event_ids": [
+        "e_633_beilu",
+        "e_632_qincao_fawei",
+        "e_632_rucao",
+        "e_632_chengpu",
+        "e_627_yao_battle",
+        "e_627_ji_battle"
+      ],
+      "relation_ids": [
+        "r_01",
+        "r_09"
+      ]
+    },
+    "p_huyan": {
+      "id": "p_huyan",
+      "name": "狐偃",
+      "aliases": ["子犯", "舅犯"],
+      "era": "春秋 · 晋国",
+      "birth_year": null,
+      "death_year": null,
+      "faction": "晋国",
+      "summary": "晋文公舅父与核心谋臣，辅佐文公教民以义、信、礼；城濮之战主退三舍以报楚惠，并释文公之梦坚定战心。",
+      "attributes": {
+        "origin": null,
+        "titles": ["上军佐", "卿"]
+      },
+      "event_ids": [
+        "e_633_beilu",
+        "e_632_chengpu",
+        "e_631_diquan",
+        "e_630_weizheng"
+      ],
+      "relation_ids": [
+        "r_02",
+        "r_10"
+      ]
+    },
+    "p_zhaocui": {
+      "id": "p_zhaocui",
+      "name": "赵衰",
+      "aliases": [],
+      "era": "春秋 · 晋国",
+      "birth_year": null,
+      "death_year": null,
+      "faction": "晋国",
+      "summary": "晋国大夫，向文公荐举郤縠为中军元帅，谦让卿位于栾枝、先軫；清原搜阅作五军时正式为卿。",
+      "attributes": {
+        "origin": null,
+        "titles": ["大夫", "卿"]
+      },
+      "event_ids": [
+        "e_633_beilu",
+        "e_629_qingyuan"
+      ],
+      "relation_ids": [
+        "r_03"
+      ]
+    },
+    "p_xihu": {
+      "id": "p_xihu",
+      "name": "郤縠",
+      "aliases": [],
+      "era": "春秋 · 晋国",
+      "birth_year": null,
+      "death_year": -632,
+      "faction": "晋国",
+      "summary": "晋国中军元帅，悦礼乐而敦诗书，僖公二十八年二月卒于军中。",
+      "attributes": {
+        "origin": null,
+        "titles": ["中军帅"]
+      },
+      "event_ids": [
+        "e_633_beilu",
+        "e_632_qincao_fawei"
+      ],
+      "relation_ids": []
+    },
+    "p_luanzhi": {
+      "id": "p_luanzhi",
+      "name": "栾枝",
+      "aliases": ["栾贞子"],
+      "era": "春秋 · 晋国",
+      "birth_year": null,
+      "death_year": null,
+      "faction": "晋国",
+      "summary": "晋国下军帅，城濮之战使舆曳柴伪遁诱敌，后与郑伯盟于衡雍；殽之战前曾顾念秦施反对伐秦。",
+      "attributes": {
+        "origin": null,
+        "titles": ["下军帅"]
+      },
+      "event_ids": [
+        "e_633_beilu",
+        "e_632_chengpu",
+        "e_632_jiantu",
+        "e_627_yao_battle"
+      ],
+      "relation_ids": []
+    },
+    "p_xuchen": {
+      "id": "p_xuchen",
+      "name": "胥臣",
+      "aliases": ["臼季"],
+      "era": "春秋 · 晋国",
+      "birth_year": null,
+      "death_year": null,
+      "faction": "晋国",
+      "summary": "晋国下军佐，城濮之战蒙马以虎皮先犯陈、蔡溃楚右师；曾出使过冀荐举郤缺于文公，箕之战后获赏先茅之县。",
+      "attributes": {
+        "origin": null,
+        "titles": ["下军佐"]
+      },
+      "event_ids": [
+        "e_632_qincao_fawei",
+        "e_632_chengpu",
+        "e_627_ji_battle"
+      ],
+      "relation_ids": []
+    },
+    "p_xique": {
+      "id": "p_xique",
+      "name": "郤缺",
+      "aliases": ["冀缺"],
+      "era": "春秋 · 晋国",
+      "birth_year": null,
+      "death_year": null,
+      "faction": "晋国",
+      "summary": "郤芮之子，耕于冀而与妻相敬如宾，经胥臣荐举为下军大夫；箕之战生擒白狄子，晋襄公命其为卿并复赐冀地。",
+      "attributes": {
+        "origin": "冀",
+        "titles": ["下军大夫", "卿"]
+      },
+      "event_ids": [
+        "e_627_ji_battle"
+      ],
+      "relation_ids": []
+    },
+    "p_weichou": {
+      "id": "p_weichou",
+      "name": "魏犨",
+      "aliases": [],
+      "era": "春秋 · 晋国",
+      "birth_year": null,
+      "death_year": null,
+      "faction": "晋国",
+      "summary": "晋文公戎右，入曹时因怒火烧僖负羁氏而胸受伤，束胸距跃三百、曲踊三百以示勇力，获文公赦免。",
+      "attributes": {
+        "origin": null,
+        "titles": ["戎右"]
+      },
+      "event_ids": [
+        "e_633_beilu",
+        "e_632_rucao"
+      ],
+      "relation_ids": []
+    },
+    "p_xunlinfu": {
+      "id": "p_xunlinfu",
+      "name": "荀林父",
+      "aliases": [],
+      "era": "春秋 · 晋国",
+      "birth_year": null,
+      "death_year": null,
+      "faction": "晋国",
+      "summary": "晋国大夫，被庐搜阅时为文公御戎，晋作三行以御狄时将中行。",
+      "attributes": {
+        "origin": null,
+        "titles": ["御戎", "中行将"]
+      },
+      "event_ids": [
+        "e_633_beilu",
+        "e_632_wen_hui"
+      ],
+      "relation_ids": []
+    },
+    "p_jin_xianggong": {
+      "id": "p_jin_xianggong",
+      "name": "晋襄公",
+      "aliases": ["子", "襄公"],
+      "era": "春秋 · 晋国",
+      "birth_year": null,
+      "death_year": null,
+      "faction": "晋国",
+      "summary": "晋文公之子，文公丧未葬即墨衰绖出兵败秦于殽，听嫡母文嬴之请放归秦三帅；箕之战败狄，论功行赏先且居、胥臣、郤缺。",
+      "attributes": {
+        "origin": null,
+        "titles": ["晋侯"]
+      },
+      "event_ids": [
+        "e_627_yao_battle",
+        "e_627_ji_battle"
+      ],
+      "relation_ids": [
+        "r_04",
+        "r_05"
+      ]
+    },
+    "p_wenying": {
+      "id": "p_wenying",
+      "name": "文嬴",
+      "aliases": ["夫人"],
+      "era": "春秋 · 晋国",
+      "birth_year": null,
+      "death_year": null,
+      "faction": "晋国",
+      "summary": "秦穆公之女、晋文公夫人，殽之战后请求晋襄公释放被俘的秦军三帅归秦受戮。",
+      "attributes": {
+        "origin": "秦",
+        "titles": ["晋夫人"]
+      },
+      "event_ids": [
+        "e_627_yao_battle"
+      ],
+      "relation_ids": [
+        "r_04",
+        "r_05",
+        "r_11"
+      ]
+    },
+    "p_yangchufu": {
+      "id": "p_yangchufu",
+      "name": "阳处父",
+      "aliases": ["阳子"],
+      "era": "春秋 · 晋国",
+      "birth_year": null,
+      "death_year": null,
+      "faction": "晋国",
+      "summary": "晋国大夫，曾报聘于楚使晋楚始通；奉命追孟明至黄河未及；侵蔡救许时与楚子上夹泜水而军，智退楚师。",
+      "attributes": {
+        "origin": null,
+        "titles": ["大夫"]
+      },
+      "event_ids": [
+        "e_627_yao_battle",
+        "e_627_zishang_death"
+      ],
+      "relation_ids": []
+    },
+    "p_lu_xigong": {
+      "id": "p_lu_xigong",
+      "name": "鲁僖公",
+      "aliases": ["公"],
+      "era": "春秋 · 鲁国",
+      "birth_year": null,
+      "death_year": -627,
+      "faction": "鲁国",
+      "summary": "鲁国国君，参与践土、温、翟泉等会盟并朝周王，纳玉请释卫成公，两次伐邾取訾娄，僖公三十三年冬薨于小寝。",
+      "attributes": {
+        "origin": null,
+        "titles": ["鲁侯"]
+      },
+      "event_ids": [
+        "e_633_ruqi",
+        "e_632_jiantu",
+        "e_632_wen_hui",
+        "e_631_diquan",
+        "e_630_weicheng_return",
+        "e_627_fazhu_xigong_death"
+      ],
+      "relation_ids": []
+    },
+    "p_gongzisui": {
+      "id": "p_gongzisui",
+      "name": "公子遂",
+      "aliases": ["东门襄仲", "襄仲"],
+      "era": "春秋 · 鲁国",
+      "birth_year": null,
+      "death_year": null,
+      "faction": "鲁国",
+      "summary": "鲁国大夫，奉命帅师入杞责礼，出使齐、周、晋，受分济西田并拜谢于晋，后复帅师伐邾。",
+      "attributes": {
+        "origin": null,
+        "titles": ["大夫"]
+      },
+      "event_ids": [
+        "e_633_ruqi",
+        "e_629_jixi_field",
+        "e_627_fazhu_xigong_death"
+      ],
+      "relation_ids": []
+    },
+    "p_wei_chenggong": {
+      "id": "p_wei_chenggong",
+      "name": "卫成公",
+      "aliases": ["卫侯", "卫侯郑", "公"],
+      "era": "春秋 · 卫国",
+      "birth_year": null,
+      "death_year": null,
+      "faction": "卫国",
+      "summary": "卫国国君，初亲楚拒晋假道而遭伐出奔；听谗杀元咺之子，误杀弟叔武；温之会讼败被执囚京师，经宁俞与鲁僖公营救返国杀元咺复位。",
+      "attributes": {
+        "origin": null,
+        "titles": ["卫侯"]
+      },
+      "event_ids": [
+        "e_632_qincao_fawei",
+        "e_632_chengpu",
+        "e_632_shuwu_death",
+        "e_632_wen_hui",
+        "e_630_weicheng_return",
+        "e_629_wei_qian_diqiu"
+      ],
+      "relation_ids": [
+        "r_12",
+        "r_13",
+        "r_14"
+      ]
+    },
+    "p_yuanxuan": {
+      "id": "p_yuanxuan",
+      "name": "元咺",
+      "aliases": ["卫元咺", "咺"],
+      "era": "春秋 · 卫国",
+      "birth_year": null,
+      "death_year": -630,
+      "faction": "卫国",
+      "summary": "卫国大夫，初奉叔武受盟于践土；叔武被杀后出奔晋，于温之会与卫侯讼胜，归卫立公子瑕，后为卫成公派周歂、冶廑所杀。",
+      "attributes": {
+        "origin": null,
+        "titles": ["大夫"]
+      },
+      "event_ids": [
+        "e_632_jiantu",
+        "e_632_shuwu_death",
+        "e_632_wen_hui",
+        "e_630_weicheng_return"
+      ],
+      "relation_ids": [
+        "r_14"
+      ]
+    },
+    "p_ningyu": {
+      "id": "p_ningyu",
+      "name": "宁俞",
+      "aliases": ["宁武子", "宁子"],
+      "era": "春秋 · 卫国",
+      "birth_year": null,
+      "death_year": null,
+      "faction": "卫国",
+      "summary": "卫国忠臣，盟卫人于宛濮以安国；温之会辅佐卫侯讼狱，晋文公以其忠而免罪，卫侯囚京师时亲纳橐饘，又贿医衍薄鸩救主。",
+      "attributes": {
+        "origin": null,
+        "titles": ["大夫"]
+      },
+      "event_ids": [
+        "e_632_shuwu_death",
+        "e_632_wen_hui",
+        "e_630_weicheng_return",
+        "e_629_wei_qian_diqiu"
+      ],
+      "relation_ids": [
+        "r_13"
+      ]
+    },
+    "p_shuwu": {
+      "id": "p_shuwu",
+      "name": "叔武",
+      "aliases": ["卫子", "夷叔"],
+      "era": "春秋 · 卫国",
+      "birth_year": null,
+      "death_year": -632,
+      "faction": "卫国",
+      "summary": "卫成公之弟，卫侯出奔期间摄君位受盟于践土，迎卫侯归国时喜极捉发走出，被前驱公子歂犬误射身亡。",
+      "attributes": {
+        "origin": null,
+        "titles": ["公子"]
+      },
+      "event_ids": [
+        "e_632_jiantu",
+        "e_632_shuwu_death"
+      ],
+      "relation_ids": [
+        "r_12"
+      ]
+    },
+    "p_cao_gonggong": {
+      "id": "p_cao_gonggong",
+      "name": "曹共公",
+      "aliases": ["曹伯", "曹伯襄", "曹君"],
+      "era": "春秋 · 曹国",
+      "birth_year": null,
+      "death_year": null,
+      "faction": "曹国",
+      "summary": "曹国国君，因不用僖负羁且乘轩者三百人遭晋伐被执并分田畀宋；经竖侯獳买通筮史进言，获晋文公释放复位并会诸侯围许。",
+      "attributes": {
+        "origin": null,
+        "titles": ["曹伯"]
+      },
+      "event_ids": [
+        "e_632_rucao",
+        "e_632_wen_hui"
+      ],
+      "relation_ids": []
+    },
+    "p_qin_mugong": {
+      "id": "p_qin_mugong",
+      "name": "秦穆公",
+      "aliases": ["秦伯", "穆公", "公"],
+      "era": "春秋 · 秦国",
+      "birth_year": null,
+      "death_year": null,
+      "faction": "秦国",
+      "summary": "秦国国君，联晋围郑时听烛之武说辞退兵；后不听蹇叔哭谏遣师袭郑，致殽之战全军覆没，秦伯素服郊迎败军，不替孟明。",
+      "attributes": {
+        "origin": null,
+        "titles": ["秦伯"]
+      },
+      "event_ids": [
+        "e_630_weizheng",
+        "e_628_qishi_dongxi",
+        "e_627_yao_battle"
+      ],
+      "relation_ids": [
+        "r_11",
+        "r_15"
+      ]
+    },
+    "p_zhuzhiwu": {
+      "id": "p_zhuzhiwu",
+      "name": "烛之武",
+      "aliases": ["子"],
+      "era": "春秋 · 郑国",
+      "birth_year": null,
+      "death_year": null,
+      "faction": "郑国",
+      "summary": "郑国大夫，秦晋围郑之际受佚之狐举荐，夜缒而出见秦穆公，剖析亡郑陪邻之害，成功说退秦师解郑之围。",
+      "attributes": {
+        "origin": null,
+        "titles": ["大夫"]
+      },
+      "event_ids": [
+        "e_630_weizheng"
+      ],
+      "relation_ids": []
+    },
+    "p_zheng_wengong": {
+      "id": "p_zheng_wengong",
+      "name": "郑文公",
+      "aliases": ["郑伯", "郑伯捷", "公"],
+      "era": "春秋 · 郑国",
+      "birth_year": null,
+      "death_year": -628,
+      "faction": "郑国",
+      "summary": "郑国国君，城濮战前亲赴楚军致师，战后惧而行成于晋，践土之会相周王行平礼；僖公三十年遭秦晋围攻，立公子兰为太子求和，三十二年夏卒。",
+      "attributes": {
+        "origin": null,
+        "titles": ["郑伯"]
+      },
+      "event_ids": [
+        "e_632_jiantu",
+        "e_630_weizheng"
+      ],
+      "relation_ids": [
+        "r_16"
+      ]
+    },
+    "p_jianshu": {
+      "id": "p_jianshu",
+      "name": "蹇叔",
+      "aliases": [],
+      "era": "春秋 · 秦国",
+      "birth_year": null,
+      "death_year": null,
+      "faction": "秦国",
+      "summary": "秦国老臣，极力谏阻秦穆公劳师袭远，预言秦师必败于殽山二陵之间，送子从军哭师而别。",
+      "attributes": {
+        "origin": null,
+        "titles": ["大夫"]
+      },
+      "event_ids": [
+        "e_628_qishi_dongxi"
+      ],
+      "relation_ids": []
+    },
+    "p_mengmingshi": {
+      "id": "p_mengmingshi",
+      "name": "百里孟明视",
+      "aliases": ["孟明", "孟子"],
+      "era": "春秋 · 秦国",
+      "birth_year": null,
+      "death_year": null,
+      "faction": "秦国",
+      "summary": "秦国主将，率西乞术、白乙丙千里袭郑，因郑有备而灭滑还师；于殽山遭晋军伏击被俘，经文嬴说情获释归秦，立誓三年拜赐。",
+      "attributes": {
+        "origin": null,
+        "titles": ["大夫", "主帅"]
+      },
+      "event_ids": [
+        "e_628_qishi_dongxi",
+        "e_627_yao_battle"
+      ],
+      "relation_ids": [
+        "r_15"
+      ]
+    },
+    "p_xuangao": {
+      "id": "p_xuangao",
+      "name": "弦高",
+      "aliases": [],
+      "era": "春秋 · 郑国",
+      "birth_year": null,
+      "death_year": null,
+      "faction": "郑国",
+      "summary": "郑国商人，赴周经商途中于滑地遇秦军，假托郑君之命以乘韦、十二牛犒师，同时派人飞报郑国使其早作防备。",
+      "attributes": {
+        "origin": null,
+        "titles": ["商人"]
+      },
+      "event_ids": [
+        "e_627_yao_battle"
+      ],
+      "relation_ids": []
+    },
+    "p_zhou_xiangwang": {
+      "id": "p_zhou_xiangwang",
+      "name": "周襄王",
+      "aliases": ["天王", "王"],
+      "era": "春秋 · 周王室",
+      "birth_year": null,
+      "death_year": null,
+      "faction": "周王室",
+      "summary": "东周天子，城濮战后受晋献楚俘于践土，策命晋文公为侯伯；冬被晋文公召至河阳行狩猎之礼，受诸侯朝觐。",
+      "attributes": {
+        "origin": null,
+        "titles": ["天王"]
+      },
+      "event_ids": [
+        "e_632_jiantu",
+        "e_632_wen_hui"
+      ],
+      "relation_ids": []
+    },
+    "p_zishang": {
+      "id": "p_zishang",
+      "name": "子上",
+      "aliases": ["令尹子上"],
+      "era": "春秋 · 楚国",
+      "birth_year": null,
+      "death_year": -627,
+      "faction": "楚国",
+      "summary": "楚国令尹，城濮之战将楚右师；后率师救蔡与晋阳处父夹泜水而军，退舍后遭太子商臣诬陷受晋贿，被楚成王处死。",
+      "attributes": {
+        "origin": null,
+        "titles": ["右师将", "令尹"]
+      },
+      "event_ids": [
+        "e_632_chengpu",
+        "e_627_zishang_death"
+      ],
+      "relation_ids": [
+        "r_07"
+      ]
+    },
+    "p_shangchen": {
+      "id": "p_shangchen",
+      "name": "商臣",
+      "aliases": ["大子商臣"],
+      "era": "春秋 · 楚国",
+      "birth_year": null,
+      "death_year": null,
+      "faction": "楚国",
+      "summary": "楚成王太子，诬陷令尹子上接受晋国贿赂而避战，致使子上被杀。",
+      "attributes": {
+        "origin": null,
+        "titles": ["太子"]
+      },
+      "event_ids": [
+        "e_627_zishang_death"
+      ],
+      "relation_ids": [
+        "r_08"
+      ]
+    }
+  },
+  "events": {
+    "e_633_ruqi": {
+      "id": "e_633_ruqi",
+      "title": "杞桓公来朝与鲁公子遂帅师入杞",
+      "type": "campaign",
+      "time": {
+        "raw": "僖公二十七年春、秋（前633年）",
+        "year": -633,
+        "sort_key": -6330800,
+        "precision": "month"
+      },
+      "location": "鲁国、杞国",
+      "summary": "春，杞桓公朝鲁因用夷礼被贬称“子”；秋八月乙巳，鲁公子遂帅师入杞以责其不敬之礼。",
+      "participants": [
+        {
+          "person_id": "p_lu_xigong",
+          "role": "国君",
+          "alias_used": "公"
+        },
+        {
+          "person_id": "p_gongzisui",
+          "role": "统帅",
+          "alias_used": "公子遂"
+        }
+      ],
+      "citations": [
+        {
+          "source": "春秋经传集解·僖下第七（僖公二十七年）",
+          "quote": "二十七年，春，杞桓公來朝，用夷禮，故曰子。公卑杞。杞，不共也。……秋，入杞，責禮也。",
+          "confidence": "high"
+        }
+      ]
+    },
+    "e_633_weisong": {
+      "id": "e_633_weisong",
+      "title": "楚子文与子玉治兵及楚联诸侯围宋",
+      "type": "campaign",
+      "time": {
+        "raw": "僖公二十七年冬（前633年冬）",
+        "year": -633,
+        "sort_key": -6331100,
+        "precision": "month"
+      },
+      "location": "睽、蔿、宋国",
+      "summary": "楚王将围宋，子文治兵不戮一人，子玉治兵鞭七人、贯三人耳，蔿贾预言子玉刚而无礼必败国；冬，楚成王率陈、蔡、郑、许围宋，宋向晋告急。",
+      "participants": [
+        {
+          "person_id": "p_chu_chengwang",
+          "role": "统帅",
+          "alias_used": "楚子"
+        },
+        {
+          "person_id": "p_ziwen",
+          "role": "治兵大臣",
+          "alias_used": "子文"
+        },
+        {
+          "person_id": "p_ziyu",
+          "role": "治兵令尹",
+          "alias_used": "子玉"
+        },
+        {
+          "person_id": "p_weijia",
+          "role": "谏言者",
+          "alias_used": "蔿賈"
+        }
+      ],
+      "citations": [
+        {
+          "source": "春秋经传集解·僖下第七（僖公二十七年）",
+          "quote": "楚子將圍宋，使子文治兵於睽，終朝而畢，不戮一人。子玉復治兵於蔿，終日而畢，鞭七人，貫三人耳。……冬，楚子及諸侯圍宋，宋公孫固如晉告急。",
+          "confidence": "high"
+        }
+      ]
+    },
+    "e_633_beilu": {
+      "id": "e_633_beilu",
+      "title": "晋蒐于被庐作三军",
+      "type": "policy",
+      "time": {
+        "raw": "僖公二十七年冬（前633年冬）",
+        "year": -633,
+        "sort_key": -6331200,
+        "precision": "month"
+      },
+      "location": "被庐",
+      "summary": "晋文公教民以义、信、礼既成，因救宋而于被庐阅兵作三军，采赵衰之荐拜郤縠为中军元帅，狐偃、先轸等分任将佐，奠定争霸军事体制。",
+      "participants": [
+        {
+          "person_id": "p_jin_wengong",
+          "role": "国君",
+          "alias_used": "晉侯"
+        },
+        {
+          "person_id": "p_zhaocui",
+          "role": "荐帅功臣",
+          "alias_used": "趙衰"
+        },
+        {
+          "person_id": "p_xihu",
+          "role": "中军元帅",
+          "alias_used": "郤縠"
+        },
+        {
+          "person_id": "p_huyan",
+          "role": "上军佐",
+          "alias_used": "狐偃"
+        },
+        {
+          "person_id": "p_luanzhi",
+          "role": "下军帅",
+          "alias_used": "欒枝"
+        },
+        {
+          "person_id": "p_xianzhen",
+          "role": "下军佐",
+          "alias_used": "先軫"
+        },
+        {
+          "person_id": "p_xunlinfu",
+          "role": "御戎",
+          "alias_used": "荀林父"
+        },
+        {
+          "person_id": "p_weichou",
+          "role": "戎右",
+          "alias_used": "魏犨"
+        }
+      ],
+      "citations": [
+        {
+          "source": "春秋经传集解·僖下第七（僖公二十七年）",
+          "quote": "於是乎蒐于被廬，作三軍。謀元帥，趙衰曰：‘郤縠可。’……乃使郤縠將中軍，郤溱佐之。",
+          "confidence": "high"
+        }
+      ]
+    },
+    "e_632_qincao_fawei": {
+      "id": "e_632_qincao_fawei",
+      "title": "晋侵曹伐卫取五鹿",
+      "type": "campaign",
+      "time": {
+        "raw": "僖公二十八年春正月至二月（前632年春）",
+        "year": -632,
+        "sort_key": -6320100,
+        "precision": "month"
+      },
+      "location": "五鹿、敛盂、襄牛",
+      "summary": "晋侯借道于卫遭拒，遂渡河侵曹伐卫，正月戊申取五鹿；二月郤縠卒，先轸升任中军帅；晋拒卫请盟，卫国人逐卫成公出居襄牛以悦晋。",
+      "participants": [
+        {
+          "person_id": "p_jin_wengong",
+          "role": "统帅",
+          "alias_used": "晉侯"
+        },
+        {
+          "person_id": "p_xihu",
+          "role": "故中军帅",
+          "alias_used": "晉郤縠"
+        },
+        {
+          "person_id": "p_xianzhen",
+          "role": "新任中军帅",
+          "alias_used": "原軫"
+        },
+        {
+          "person_id": "p_xuchen",
+          "role": "新任下军佐",
+          "alias_used": "胥臣"
+        },
+        {
+          "person_id": "p_wei_chenggong",
+          "role": "被逐国君",
+          "alias_used": "衛侯"
+        }
+      ],
+      "citations": [
+        {
+          "source": "春秋经传集解·僖下第七（僖公二十八年）",
+          "quote": "二十八年，春，晉侯將伐曹，假道于衛，衛人弗許。還，自南河濟，侵曹，伐衛。正月戊申，取五鹿。二月，晉郤縠卒。原軫將中軍，胥臣佐下軍，上德也。",
+          "confidence": "high"
+        }
+      ]
+    },
+    "e_632_rucao": {
+      "id": "e_632_rucao",
+      "title": "晋师入曹与执曹伯分田畀宋",
+      "type": "campaign",
+      "time": {
+        "raw": "僖公二十八年三月丙午（前632年三月）",
+        "year": -632,
+        "sort_key": -6320300,
+        "precision": "day"
+      },
+      "location": "曹国",
+      "summary": "晋军佯装迁营曹国墓地引起城中恐慌，乘势攻入曹都；文公下令保护僖负羁家族以报旧恩，杀违令放火的颠颉并赦魏犨；采先轸之谋执曹伯、分曹卫之田赐宋以激楚战。",
+      "participants": [
+        {
+          "person_id": "p_jin_wengong",
+          "role": "统帅",
+          "alias_used": "晉侯"
+        },
+        {
+          "person_id": "p_cao_gonggong",
+          "role": "被执国君",
+          "alias_used": "曹伯"
+        },
+        {
+          "person_id": "p_weichou",
+          "role": "违令获赦将领",
+          "alias_used": "魏犨"
+        },
+        {
+          "person_id": "p_xianzhen",
+          "role": "献策者",
+          "alias_used": "先軫"
+        }
+      ],
+      "citations": [
+        {
+          "source": "春秋经传集解·僖下第七（僖公二十八年）",
+          "quote": "三月丙午，入曹。數之，以其不用僖負羈，而乘軒者三百人也……公説，執曹伯，分曹、衛之田以畀宋人。",
+          "confidence": "high"
+        }
+      ]
+    },
+    "e_632_chengpu": {
+      "id": "e_632_chengpu",
+      "title": "城濮之战与子玉之死",
+      "type": "battle",
+      "time": {
+        "raw": "僖公二十八年夏四月己巳（前632年四月）",
+        "year": -632,
+        "sort_key": -6320400,
+        "precision": "day"
+      },
+      "location": "城濮、莘北、连谷",
+      "summary": "晋文公拘宛春激怒子玉，退避三舍以报楚惠；四月己巳，晋联齐、宋、秦军于莘北摆阵，胥臣虎皮蒙马破陈蔡，狐毛、栾枝夹击溃楚左师，楚军大败，子玉退至连谷自杀。",
+      "participants": [
+        {
+          "person_id": "p_jin_wengong",
+          "role": "联军统帅",
+          "alias_used": "晉侯"
+        },
+        {
+          "person_id": "p_ziyu",
+          "role": "楚军主帅",
+          "alias_used": "子玉"
+        },
+        {
+          "person_id": "p_huyan",
+          "role": "上军佐、谋主",
+          "alias_used": "子犯"
+        },
+        {
+          "person_id": "p_xianzhen",
+          "role": "中军帅",
+          "alias_used": "原軫"
+        },
+        {
+          "person_id": "p_xuchen",
+          "role": "下军佐",
+          "alias_used": "胥臣"
+        },
+        {
+          "person_id": "p_luanzhi",
+          "role": "下军帅",
+          "alias_used": "欒枝"
+        },
+        {
+          "person_id": "p_zishang",
+          "role": "楚右师将",
+          "alias_used": "子上"
+        },
+        {
+          "person_id": "p_chu_chengwang",
+          "role": "楚王",
+          "alias_used": "王"
+        },
+        {
+          "person_id": "p_weijia",
+          "role": "楚大夫",
+          "alias_used": "孫伯"
+        },
+        {
+          "person_id": "p_wei_chenggong",
+          "role": "楚盟友",
+          "alias_used": "衛侯"
+        }
+      ],
+      "citations": [
+        {
+          "source": "春秋经传集解·僖下第七（僖公二十八年）",
+          "quote": "己巳，晉師陳于莘北，胥臣以下軍之佐當陳、蔡。……楚師敗績。子玉收其卒而止，故不敗。……及連、榖而死。",
+          "confidence": "high"
+        }
+      ]
+    },
+    "e_632_jiantu": {
+      "id": "e_632_jiantu",
+      "title": "践土之盟与周襄王策命晋文公为侯伯",
+      "type": "alliance",
+      "time": {
+        "raw": "僖公二十八年五月（前632年五月）",
+        "year": -632,
+        "sort_key": -6320500,
+        "precision": "month"
+      },
+      "location": "衡雍、践土",
+      "summary": "晋师于践土作王宫，献楚俘驷介百乘、徒兵千于周襄王，周王策命晋文公为侯伯并赐彤弓玈弓；癸丑、癸亥诸侯会盟于践土王庭，共奖王室，晋霸业正式确立。",
+      "participants": [
+        {
+          "person_id": "p_jin_wengong",
+          "role": "盟主、受命侯伯",
+          "alias_used": "晉侯"
+        },
+        {
+          "person_id": "p_zhou_xiangwang",
+          "role": "策命天子",
+          "alias_used": "王"
+        },
+        {
+          "person_id": "p_zheng_wengong",
+          "role": "相王与盟诸侯",
+          "alias_used": "鄭伯"
+        },
+        {
+          "person_id": "p_lu_xigong",
+          "role": "与盟诸侯",
+          "alias_used": "公"
+        },
+        {
+          "person_id": "p_shuwu",
+          "role": "卫国代表",
+          "alias_used": "衛子"
+        },
+        {
+          "person_id": "p_yuanxuan",
+          "role": "奉叔武受盟者",
+          "alias_used": "元咺"
+        },
+        {
+          "person_id": "p_luanzhi",
+          "role": "入盟郑伯使者",
+          "alias_used": "晉欒枝"
+        }
+      ],
+      "citations": [
+        {
+          "source": "春秋经传集解·僖下第七（僖公二十八年）",
+          "quote": "丁未，獻楚俘于王，駟介百乘，徒兵千。……王命尹氏及王子虎、内史叔興父策命晉侯爲侯伯……五月癸丑，公會晉侯、齊侯、宋公、蔡侯、鄭伯、衛子、莒子，盟于踐土。",
+          "confidence": "high"
+        }
+      ]
+    },
+    "e_632_shuwu_death": {
+      "id": "e_632_shuwu_death",
+      "title": "卫成公归国误杀叔武与元咺奔晋",
+      "type": "personal",
+      "time": {
+        "raw": "僖公二十八年六月（前632年六月）",
+        "year": -632,
+        "sort_key": -6320600,
+        "precision": "month"
+      },
+      "location": "宛濮、卫国",
+      "summary": "卫成公听信谗言疑叔武篡位，杀元咺之子；六月晋人复卫侯，宁武子盟卫人于宛濮；卫侯先期入城，前驱公子歂犬误射迎驾的叔武致死，元咺出奔晋国告状。",
+      "participants": [
+        {
+          "person_id": "p_wei_chenggong",
+          "role": "归国国君",
+          "alias_used": "衛侯"
+        },
+        {
+          "person_id": "p_shuwu",
+          "role": "受害者",
+          "alias_used": "叔武"
+        },
+        {
+          "person_id": "p_yuanxuan",
+          "role": "出奔大夫",
+          "alias_used": "元咺"
+        },
+        {
+          "person_id": "p_ningyu",
+          "role": "主盟安国大夫",
+          "alias_used": "寧武子"
+        }
+      ],
+      "citations": [
+        {
+          "source": "春秋经传集解·僖下第七（僖公二十八年）",
+          "quote": "叔武將沐，聞君至，喜，捉髮走出，前驅射而殺之。公知其無罪也，枕之股而哭之。歂犬走出，公使殺之。元咺出奔晉。",
+          "confidence": "high"
+        }
+      ]
+    },
+    "e_632_wen_hui": {
+      "id": "e_632_wen_hui",
+      "title": "温之会、天王狩于河阳与诸侯围许",
+      "type": "political_meeting",
+      "time": {
+        "raw": "僖公二十八年冬（前632年冬）",
+        "year": -632,
+        "sort_key": -6321100,
+        "precision": "month"
+      },
+      "location": "温、河阳、许国",
+      "summary": "晋文公大会诸侯于温以讨不服，裁决卫侯与元咺讼狱，卫侯败诉被执归京师；文公召周襄王至河阳行狩猎之礼并率诸侯朝王；后围许期间听侯獳进言释放曹伯，并作三行以御狄。",
+      "participants": [
+        {
+          "person_id": "p_jin_wengong",
+          "role": "盟主",
+          "alias_used": "晉侯"
+        },
+        {
+          "person_id": "p_zhou_xiangwang",
+          "role": "受朝天子",
+          "alias_used": "天王"
+        },
+        {
+          "person_id": "p_wei_chenggong",
+          "role": "败诉被执者",
+          "alias_used": "衛侯"
+        },
+        {
+          "person_id": "p_yuanxuan",
+          "role": "胜诉者",
+          "alias_used": "元咺"
+        },
+        {
+          "person_id": "p_ningyu",
+          "role": "卫侯辅讼者",
+          "alias_used": "寧武子"
+        },
+        {
+          "person_id": "p_cao_gonggong",
+          "role": "获释复位者",
+          "alias_used": "曹伯"
+        },
+        {
+          "person_id": "p_lu_xigong",
+          "role": "与会诸侯",
+          "alias_used": "公"
+        },
+        {
+          "person_id": "p_xunlinfu",
+          "role": "中行将",
+          "alias_used": "荀林父"
+        }
+      ],
+      "citations": [
+        {
+          "source": "春秋经传集解·僖下第七（僖公二十八年）",
+          "quote": "冬，會于温，討不服也。衛侯與元咺訟……衛侯不勝。……執衛侯，歸之于京師，寘諸深室。……是會也，晉侯召王，以諸侯見，且使王狩。",
+          "confidence": "high"
+        }
+      ]
+    },
+    "e_631_diquan": {
+      "id": "e_631_diquan",
+      "title": "翟泉之盟",
+      "type": "alliance",
+      "time": {
+        "raw": "僖公二十九年夏六月（前631年六月）",
+        "year": -631,
+        "sort_key": -6310600,
+        "precision": "month"
+      },
+      "location": "翟泉",
+      "summary": "鲁僖公与周王子虎及晋狐偃、宋公孙固等诸侯大夫盟于翟泉，重温践土之盟并谋划伐郑；《春秋》因诸侯大夫会公侯违礼而贬称“人”。",
+      "participants": [
+        {
+          "person_id": "p_lu_xigong",
+          "role": "与盟国君",
+          "alias_used": "公"
+        },
+        {
+          "person_id": "p_huyan",
+          "role": "晋国代表",
+          "alias_used": "晉狐偃"
+        }
+      ],
+      "citations": [
+        {
+          "source": "春秋经传集解·僖下第七（僖公二十九年）",
+          "quote": "夏，公會王子虎、晉狐偃、宋公孫固、齊國歸父、陳轅濤塗、秦小子憖，盟于翟泉，尋踐土之盟，且謀伐鄭也。卿不書，罪之也。",
+          "confidence": "high"
+        }
+      ]
+    },
+    "e_630_weicheng_return": {
+      "id": "e_630_weicheng_return",
+      "title": "卫成公获释归国杀元咺及公子瑕",
+      "type": "political_meeting",
+      "time": {
+        "raw": "僖公三十年秋（前630年秋）",
+        "year": -630,
+        "sort_key": -6300800,
+        "precision": "month"
+      },
+      "location": "京师、卫国",
+      "summary": "晋文公使医衍鸩杀卫成公，宁俞贿医薄鸩使不死，鲁僖公纳玉于周王与晋侯请释；秋，卫侯获释，贿周歂、冶廑先入杀元咺及公子瑕后复位。",
+      "participants": [
+        {
+          "person_id": "p_wei_chenggong",
+          "role": "获释复位国君",
+          "alias_used": "衛侯"
+        },
+        {
+          "person_id": "p_ningyu",
+          "role": "救主忠臣",
+          "alias_used": "寧俞"
+        },
+        {
+          "person_id": "p_lu_xigong",
+          "role": "纳玉请释者",
+          "alias_used": "公"
+        },
+        {
+          "person_id": "p_yuanxuan",
+          "role": "被杀大夫",
+          "alias_used": "元咺"
+        }
+      ],
+      "citations": [
+        {
+          "source": "春秋经传集解·僖下第七（僖公三十年）",
+          "quote": "晉侯使醫衍酖衛侯。寧俞貨醫，使薄其酖，不死。公爲之請，納玉於王與晉侯，皆十㲄。王許之。秋，乃釋衛侯。……周、冶殺元咺及子適、子儀。",
+          "confidence": "high"
+        }
+      ]
+    },
+    "e_630_weizheng": {
+      "id": "e_630_weizheng",
+      "title": "晋秦围郑与烛之武退秦师",
+      "type": "campaign",
+      "time": {
+        "raw": "僖公三十年九月甲午（前630年九月）",
+        "year": -630,
+        "sort_key": -6300900,
+        "precision": "day"
+      },
+      "location": "郑国、函陵、氾南",
+      "summary": "晋文公、秦穆公因郑无礼于晋且贰于楚而围郑；烛之武夜缒说秦穆公，陈明亡郑陪邻之害，秦伯遂与郑盟并留杞子等戍郑而退，晋军亦撤；郑立公子兰为太子与晋求和。",
+      "participants": [
+        {
+          "person_id": "p_jin_wengong",
+          "role": "围郑统帅",
+          "alias_used": "晉侯"
+        },
+        {
+          "person_id": "p_qin_mugong",
+          "role": "围郑统帅",
+          "alias_used": "秦伯"
+        },
+        {
+          "person_id": "p_zheng_wengong",
+          "role": "守城国君",
+          "alias_used": "鄭伯"
+        },
+        {
+          "person_id": "p_zhuzhiwu",
+          "role": "游说使者",
+          "alias_used": "燭之武"
+        },
+        {
+          "person_id": "p_huyan",
+          "role": "晋国谋臣",
+          "alias_used": "子犯"
+        }
+      ],
+      "citations": [
+        {
+          "source": "春秋经传集解·僖下第七（僖公三十年）",
+          "quote": "九月，甲午，晉侯、秦伯圍鄭，以其無禮於晉，且貳於楚也。……夜縋而出，見秦伯……秦伯説，與鄭人盟，使杞子、逢孫、揚孫戍之，乃還。",
+          "confidence": "high"
+        }
+      ]
+    },
+    "e_629_jixi_field": {
+      "id": "e_629_jixi_field",
+      "title": "鲁取济西田",
+      "type": "policy",
+      "time": {
+        "raw": "僖公三十一年春（前629年春）",
+        "year": -629,
+        "sort_key": -6290200,
+        "precision": "month"
+      },
+      "location": "济西、重馆",
+      "summary": "晋分曹国土地给诸侯，鲁派臧文仲赴晋受田，听重馆人劝告速行，获自洮以南、东至济水全部曹地，襄仲如晋拜谢。",
+      "participants": [
+        {
+          "person_id": "p_gongzisui",
+          "role": "赴晋拜谢使者",
+          "alias_used": "襄仲"
+        }
+      ],
+      "citations": [
+        {
+          "source": "春秋经传集解·僖下第七（僖公三十一年）",
+          "quote": "三十一年，春，取濟西田，分曹地也。……分曹地，自洮以南，東傅于濟，盡曹地也。襄仲如晉，拜曹田也。",
+          "confidence": "high"
+        }
+      ]
+    },
+    "e_629_qingyuan": {
+      "id": "e_629_qingyuan",
+      "title": "晋蒐于清原作五军",
+      "type": "policy",
+      "time": {
+        "raw": "僖公三十一年秋（前629年秋）",
+        "year": -629,
+        "sort_key": -6290800,
+        "precision": "month"
+      },
+      "location": "清原",
+      "summary": "晋国于清原举行阅兵，扩编作五军以防御狄人，赵衰正式被任命为卿。",
+      "participants": [
+        {
+          "person_id": "p_zhaocui",
+          "role": "新任卿",
+          "alias_used": "趙衰"
+        }
+      ],
+      "citations": [
+        {
+          "source": "春秋经传集解·僖下第七（僖公三十一年）",
+          "quote": "秋，晉蒐于清原，作五軍以禦狄。趙衰爲卿。",
+          "confidence": "high"
+        }
+      ]
+    },
+    "e_629_wei_qian_diqiu": {
+      "id": "e_629_wei_qian_diqiu",
+      "title": "狄围卫与卫迁于帝丘",
+      "type": "other",
+      "time": {
+        "raw": "僖公三十一年冬十二月（前629年十二月）",
+        "year": -629,
+        "sort_key": -6291200,
+        "precision": "month"
+      },
+      "location": "帝丘",
+      "summary": "狄人围攻卫国，十二月卫迁都于帝丘，占卜国祚三百年；卫成公梦祖宗康叔言夏后相夺其祭祀，宁武子劝止非礼改祀。",
+      "participants": [
+        {
+          "person_id": "p_wei_chenggong",
+          "role": "迁都国君",
+          "alias_used": "衛成公"
+        },
+        {
+          "person_id": "p_ningyu",
+          "role": "谏止非礼祭祀大臣",
+          "alias_used": "寧武子"
+        }
+      ],
+      "citations": [
+        {
+          "source": "春秋经传集解·僖下第七（僖公三十一年）",
+          "quote": "冬，狄圍衛，衛遷于帝丘，卜曰：三百年。",
+          "confidence": "high"
+        }
+      ]
+    },
+    "e_628_jin_wen_death": {
+      "id": "e_628_jin_wen_death",
+      "title": "晋文公卒",
+      "type": "personal",
+      "time": {
+        "raw": "僖公三十二年冬十二月己卯（前628年十二月）",
+        "year": -628,
+        "sort_key": -6281200,
+        "precision": "day"
+      },
+      "location": "绛、曲沃",
+      "summary": "晋文公重耳卒，庚辰将殡于曲沃出绛时灵柩发声如牛，卜偃占卜预言西方秦师将越境犯晋，晋击之必大捷。",
+      "participants": [
+        {
+          "person_id": "p_jin_wengong",
+          "role": "逝世国君",
+          "alias_used": "晉侯重耳"
+        }
+      ],
+      "citations": [
+        {
+          "source": "春秋经传集解·僖下第七（僖公三十二年）",
+          "quote": "冬，十有二月，己卯，晉侯重耳卒。庚辰，將殯于曲沃，出絳，柩有聲如牛。",
+          "confidence": "high"
+        }
+      ]
+    },
+    "e_628_qishi_dongxi": {
+      "id": "e_628_qishi_dongxi",
+      "title": "秦穆公违蹇叔之谏遣师袭郑",
+      "type": "campaign",
+      "time": {
+        "raw": "僖公三十二年冬（前628年冬）",
+        "year": -628,
+        "sort_key": -6281210,
+        "precision": "month"
+      },
+      "location": "秦国东门",
+      "summary": "戍郑秦将杞子密报可袭取郑国，秦穆公不听老臣蹇叔劳师袭远之谏，命孟明、西乞、白乙率军东出，蹇叔哭师送子并预言必死于殽山二陵之间。",
+      "participants": [
+        {
+          "person_id": "p_qin_mugong",
+          "role": "决策国君",
+          "alias_used": "穆公"
+        },
+        {
+          "person_id": "p_jianshu",
+          "role": "谏阻老臣",
+          "alias_used": "蹇叔"
+        },
+        {
+          "person_id": "p_mengmingshi",
+          "role": "主将",
+          "alias_used": "孟明"
+        }
+      ],
+      "citations": [
+        {
+          "source": "春秋经传集解·僖下第七（僖公三十二年）",
+          "quote": "召孟明、西乞、白乙，使出師於東門之外。蹇叔哭之，曰：‘孟子，吾見師之出而不見其入也。’",
+          "confidence": "high"
+        }
+      ]
+    },
+    "e_627_yao_battle": {
+      "id": "e_627_yao_battle",
+      "title": "弦高犒师与殽之战",
+      "type": "battle",
+      "time": {
+        "raw": "僖公三十三年春二月至夏四月辛巳（前627年四月）",
+        "year": -627,
+        "sort_key": -6270400,
+        "precision": "day"
+      },
+      "location": "滑、殽",
+      "summary": "郑商弦高智犒秦军并报信于郑，孟明见郑有备乃灭滑而还；四月辛巳，晋襄公墨衰绖率晋师及姜戎伏击秦师于殽，全歼秦军并俘获三帅；后因文嬴请命释放三帅，先轸怒唾襄公。",
+      "participants": [
+        {
+          "person_id": "p_xuangao",
+          "role": "智退秦军商人",
+          "alias_used": "鄭商人弦高"
+        },
+        {
+          "person_id": "p_mengmingshi",
+          "role": "秦军主帅",
+          "alias_used": "百里孟明視"
+        },
+        {
+          "person_id": "p_jin_xianggong",
+          "role": "晋军统帅",
+          "alias_used": "子"
+        },
+        {
+          "person_id": "p_xianzhen",
+          "role": "主战中军帅",
+          "alias_used": "晉原軫"
+        },
+        {
+          "person_id": "p_luanzhi",
+          "role": "反对伐秦将领",
+          "alias_used": "欒枝"
+        },
+        {
+          "person_id": "p_wenying",
+          "role": "请释三帅夫人",
+          "alias_used": "文嬴"
+        },
+        {
+          "person_id": "p_yangchufu",
+          "role": "追使",
+          "alias_used": "陽處父"
+        },
+        {
+          "person_id": "p_qin_mugong",
+          "role": "素服迎师国君",
+          "alias_used": "秦伯"
+        }
+      ],
+      "citations": [
+        {
+          "source": "春秋经传集解·僖下第七（僖公三十三年）",
+          "quote": "夏四月辛巳，敗秦師于殽，獲百里孟明視、西乞術、白乙丙以歸。……秦伯素服郊次，鄉師而哭……不替孟明，孤之過也。",
+          "confidence": "high"
+        }
+      ]
+    },
+    "e_627_ji_battle": {
+      "id": "e_627_ji_battle",
+      "title": "箕之战、先轸殉国与晋襄公赏功",
+      "type": "battle",
+      "time": {
+        "raw": "僖公三十三年秋八月戊子（前627年八月）",
+        "year": -627,
+        "sort_key": -6270800,
+        "precision": "day"
+      },
+      "location": "箕",
+      "summary": "狄伐晋及箕，八月戊子晋败狄于箕，郤缺获白狄子；先轸自责曾对君无礼，免胄冲入狄阵战死；晋襄公返师后命先且居将中军，赏胥臣先茅之县，命郤缺为卿。",
+      "participants": [
+        {
+          "person_id": "p_jin_xianggong",
+          "role": "统帅、行赏国君",
+          "alias_used": "晉侯"
+        },
+        {
+          "person_id": "p_xianzhen",
+          "role": "自讨战死中军帅",
+          "alias_used": "先軫"
+        },
+        {
+          "person_id": "p_xique",
+          "role": "擒敌立功将领",
+          "alias_used": "郤缺"
+        },
+        {
+          "person_id": "p_xuchen",
+          "role": "举贤受赏大臣",
+          "alias_used": "胥臣"
+        }
+      ],
+      "citations": [
+        {
+          "source": "春秋经传集解·僖下第七（僖公三十三年）",
+          "quote": "八月，戊子，晉侯敗狄于箕。郤缺獲白狄子。先軫曰：‘匹夫逞志於君而無討，敢不自討乎？’免胄入狄師，死焉。",
+          "confidence": "high"
+        }
+      ]
+    },
+    "e_627_fazhu_xigong_death": {
+      "id": "e_627_fazhu_xigong_death",
+      "title": "鲁两次伐邾与鲁僖公薨",
+      "type": "personal",
+      "time": {
+        "raw": "僖公三十三年夏、秋、冬十二月乙巳（前627年十二月）",
+        "year": -627,
+        "sort_key": -6271200,
+        "precision": "day"
+      },
+      "location": "訾娄、邾国、鲁国小寝",
+      "summary": "鲁僖公为报升陉之役伐邾取訾娄，秋襄仲复伐邾；冬十二月乙巳鲁僖公自齐返鲁后薨于小寝，后因缓作神主被评为非礼。",
+      "participants": [
+        {
+          "person_id": "p_lu_xigong",
+          "role": "统帅、逝世国君",
+          "alias_used": "公"
+        },
+        {
+          "person_id": "p_gongzisui",
+          "role": "伐邾统帅",
+          "alias_used": "公子遂"
+        }
+      ],
+      "citations": [
+        {
+          "source": "春秋经传集解·僖下第七（僖公三十三年）",
+          "quote": "公伐邾，取訾婁，以報升陘之役。……秋，襄仲復伐邾。……冬，十月，公如齊。十有二月，公至自齊。乙巳，公薨于小寢。",
+          "confidence": "high"
+        }
+      ]
+    },
+    "e_627_zishang_death": {
+      "id": "e_627_zishang_death",
+      "title": "泜水对峙与楚杀令尹子上",
+      "type": "political_meeting",
+      "time": {
+        "raw": "僖公三十三年（前627年）",
+        "year": -627,
+        "sort_key": -6271210,
+        "precision": "year"
+      },
+      "location": "泜水",
+      "summary": "晋阳处父侵蔡，楚令尹子上救之，两军夹泜水对峙；阳处父使子上退舍后佯称楚师遁走而撤军；楚太子商臣诬陷子上受晋贿避战，楚成王杀子上。",
+      "participants": [
+        {
+          "person_id": "p_yangchufu",
+          "role": "晋军主将",
+          "alias_used": "晉陽處父"
+        },
+        {
+          "person_id": "p_zishang",
+          "role": "楚军主将",
+          "alias_used": "楚令尹子上"
+        },
+        {
+          "person_id": "p_weijia",
+          "role": "楚军谋士",
+          "alias_used": "大孫伯"
+        },
+        {
+          "person_id": "p_shangchen",
+          "role": "进谗太子",
+          "alias_used": "大子商臣"
+        },
+        {
+          "person_id": "p_chu_chengwang",
+          "role": "听谗杀臣楚王",
+          "alias_used": "王"
+        }
+      ],
+      "citations": [
+        {
+          "source": "春秋经传集解·僖下第七（僖公三十三年）",
+          "quote": "晉陽處父侵蔡，楚子上救之，與晉師夾泜而軍。……大子商臣譖子上曰：‘受晉賂而辟之，楚之耻也，罪莫大焉。’王殺子上。",
+          "confidence": "high"
+        }
+      ]
+    }
+  },
+  "relations": {
+    "r_01": {
+      "id": "r_01",
+      "source": "p_jin_wengong",
+      "target": "p_xianzhen",
+      "label": "君臣",
+      "citation": "春秋经传集解·僖下第七（僖公二十七年）：使欒枝將下軍，先軫佐之。"
+    },
+    "r_02": {
+      "id": "r_02",
+      "source": "p_huyan",
+      "target": "p_jin_wengong",
+      "label": "舅甥 / 君臣",
+      "citation": "春秋经传集解·僖下第七（僖公二十七年）：子犯曰：‘民未知義，未安其居。’"
+    },
+    "r_03": {
+      "id": "r_03",
+      "source": "p_jin_wengong",
+      "target": "p_zhaocui",
+      "label": "君臣",
+      "citation": "春秋经传集解·僖下第七（僖公二十七年）：命趙衰爲卿，讓於欒枝、先軫。"
+    },
+    "r_04": {
+      "id": "r_04",
+      "source": "p_jin_wengong",
+      "target": "p_jin_xianggong",
+      "label": "父子",
+      "citation": "春秋经传集解·僖下第七（僖公三十三年）：遂墨以葬文公。"
+    },
+    "r_05": {
+      "id": "r_05",
+      "source": "p_jin_wengong",
+      "target": "p_wenying",
+      "label": "夫妻",
+      "citation": "春秋经传集解·僖下第七（僖公三十三年）：文嬴請三帥，曰：‘彼實構吾二君……’"
+    },
+    "r_06": {
+      "id": "r_06",
+      "source": "p_chu_chengwang",
+      "target": "p_ziyu",
+      "label": "君臣",
+      "citation": "春秋经传集解·僖下第七（僖公二十八年）：王怒，少與之師……大夫若入，其若申、息之老何？"
+    },
+    "r_07": {
+      "id": "r_07",
+      "source": "p_chu_chengwang",
+      "target": "p_zishang",
+      "label": "君臣",
+      "citation": "春秋经传集解·僖下第七（僖公三十三年）：王殺子上。"
+    },
+    "r_08": {
+      "id": "r_08",
+      "source": "p_chu_chengwang",
+      "target": "p_shangchen",
+      "label": "父子",
+      "citation": "春秋经传集解·僖下第七（僖公三十三年）：大子商臣譖子上"
+    },
+    "r_09": {
+      "id": "r_09",
+      "source": "p_jin_xianggong",
+      "target": "p_xianzhen",
+      "label": "君臣",
+      "citation": "春秋经传集解·僖下第七（僖公三十三年）：先軫曰：‘匹夫逞志於君而無討，敢不自討乎？’"
+    },
+    "r_10": {
+      "id": "r_10",
+      "source": "p_huyan",
+      "target": "p_zhaocui",
+      "label": "同僚",
+      "citation": "春秋经传集解·僖下第七（僖公二十七年）：使狐偃將上軍……命趙衰爲卿。"
+    },
+    "r_11": {
+      "id": "r_11",
+      "source": "p_qin_mugong",
+      "target": "p_wenying",
+      "label": "父女",
+      "citation": "春秋经传集解·僖下第七（僖公三十三年）：文嬴請三帥，曰：‘彼實構吾二君，寡君若得而食之，不厭’"
+    },
+    "r_12": {
+      "id": "r_12",
+      "source": "p_wei_chenggong",
+      "target": "p_shuwu",
+      "label": "兄弟",
+      "citation": "春秋经传集解·僖下第七（僖公二十八年）：使元咺奉叔武以受盟。……奉夷叔以入守。"
+    },
+    "r_13": {
+      "id": "r_13",
+      "source": "p_wei_chenggong",
+      "target": "p_ningyu",
+      "label": "君臣",
+      "citation": "春秋经传集解·僖下第七（僖公二十八年）：謂寧俞忠而免之。"
+    },
+    "r_14": {
+      "id": "r_14",
+      "source": "p_wei_chenggong",
+      "target": "p_yuanxuan",
+      "label": "君臣（后敌对）",
+      "citation": "春秋经传集解·僖下第七（僖公二十八年）：衛侯與元咺訟"
+    },
+    "r_15": {
+      "id": "r_15",
+      "source": "p_qin_mugong",
+      "target": "p_mengmingshi",
+      "label": "君臣",
+      "citation": "春秋经传集解·僖下第七（僖公三十三年）：不替孟明，孤之過也。"
+    },
+    "r_16": {
+      "id": "r_16",
+      "source": "p_zheng_wengong",
+      "target": "p_zhuzhiwu",
+      "label": "君臣",
+      "citation": "春秋经传集解·僖下第七（僖公三十年）：公曰：‘吾不能早用子，今急而求子，是寡人之過也。’"
+    }
+  },
+  "conflicts": [
+    {
+      "target_id": "e_632_chengpu",
+      "field": "cause_of_death",
+      "claims": [
+        {
+          "claim": "《春秋》经文书“楚杀其大夫得臣”，记为楚国诛杀大夫得臣。",
+          "source": "春秋经传集解·僖下第七（僖公二十八年·经）"
+        },
+        {
+          "claim": "《左传》传文记楚王使人责问得臣，子西、孙伯劝止其自杀并言“君其将以爲戮”，得臣行至连谷自杀而死。",
+          "source": "春秋经传集解·僖下第七（僖公二十八年·传）"
+        }
+      ],
+      "note": "经文因楚王逼迫责问而书“楚杀”，以示楚王逼死大臣之责；传文详载得臣实际自杀于连谷。"
+    },
+    {
+      "target_id": "e_632_wen_hui",
+      "field": "title",
+      "claims": [
+        {
+          "claim": "《春秋》经文书“天王狩于河阳”，记周襄王赴河阳行冬猎之礼。",
+          "source": "春秋经传集解·僖下第七（僖公二十八年·经）"
+        },
+        {
+          "claim": "《左传》传文揭示实为晋文公召周襄王至河阳与诸侯相见，并使王行狩礼；仲尼认为“以臣召君，不可以训”，故改书为“天王狩于河阳”以存君臣名分。",
+          "source": "春秋经传集解·僖下第七（僖公二十八年·传）"
+        }
+      ],
+      "note": "《春秋》笔法讳臣召君之实，经传互见史实与礼法褒贬。"
+    },
+    {
+      "target_id": "e_631_diquan",
+      "field": "participants",
+      "claims": [
+        {
+          "claim": "《春秋》经文书“会王人、晋人、宋人、齐人、陈人、蔡人、秦人，盟于翟泉”，均称“人”。",
+          "source": "春秋经传集解·僖下第七（僖公二十九年·经）"
+        },
+        {
+          "claim": "《左传》传文载明实际与会者为周王子虎及晋狐偃、宋公孙固、齐国归父、陈辕涛涂、秦小子憖等各国正卿；因礼制规定卿不得会公侯，故经文不书卿名而贬称为“人”。",
+          "source": "春秋经传集解·僖下第七（僖公二十九年·传）"
+        }
+      ],
+      "note": "经文以贬称“人”示违礼之罪，传文还原实际参会诸卿姓名。"
+    }
+  ]
+}

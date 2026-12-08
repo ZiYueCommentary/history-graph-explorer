@@ -1262,6 +1262,22 @@
       reader.readAsText(file, 'utf-8');
       e.target.value = '';
     });
+
+    // 加载内置示例数据
+    const loadSampleData = async () => {
+      try {
+        const resp = await fetch('./data/sample-data.json');
+        if (!resp.ok) {
+          throw new Error(`HTTP ${resp.status}`);
+        }
+        const json = await resp.json();
+        applyDataset(json);
+      } catch (err) {
+        alert('加载示例数据失败（若使用 file:// 直接打开，请改用本地 HTTP 服务器或 Vercel 部署）：' + err.message);
+      }
+    };
+    document.getElementById('load-sample-btn')?.addEventListener('click', loadSampleData);
+    document.getElementById('empty-load-sample-btn')?.addEventListener('click', loadSampleData);
   }
 
   initChart();
