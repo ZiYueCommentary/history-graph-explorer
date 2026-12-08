@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>史脉 · 史料人物关系与事件图谱</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- 使用 jsDelivr CDN 加载 ECharts 与 Fuse.js -->
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 顶部导航栏 -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-seal">史</div>
+        <div class="brand-text">
+          <h1 id="dataset-title">史料人物事件图谱</h1>
+          <span id="dataset-stats" class="stats-pill">加载中...</span>
+        </div>
+      </div>
+
+      <!-- 全局模糊搜索 -->
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.35-4.35"></path>
+        </svg>
+        <input
+          id="search-input"
+          type="text"
+          placeholder="搜索人物、字号别名（如：孔明、卧龙）、事件或地点..."
+          autocomplete="off"
+        />
+        <div id="search-results" class="search-dropdown hidden"></div>
+      </div>
+
+      <!-- 视图与数据操作 -->
+      <div class="toolbar-actions">
+        <div class="segmented-control" role="group" aria-label="图谱模式">
+          <button id="mode-bipartite" class="seg-btn active" data-mode="bipartite">人物-事件图</button>
+          <button id="mode-cooccurrence" class="seg-btn" data-mode="cooccurrence">人物关系网</button>
+        </div>
+
+        <button id="toggle-path-finder" class="btn btn-outline" title="查询两人如何通过事件串联">
+          路径串联
+        </button>
+
+        <label class="btn btn-primary" title="导入智能体生成的 JSON 数据包">
+          导入 JSON
+          <input id="file-import" type="file" accept=".json,application/json" hidden />
+        </label>
+
+        <button id="reset-data-btn" class="btn btn-ghost" title="恢复内置示例数据">重置</button>
+      </div>
+    </header>
+
+    <!-- 路径查询折叠栏 -->
+    <section id="path-finder-bar" class="path-bar hidden">
+      <div class="path-bar-inner">
+        <span class="path-label">人物串联路径查询：</span>
+        <select id="path-start"></select>
+        <span class="path-arrow">⇄</span>
+        <select id="path-end"></select>
+        <button id="run-path-btn" class="btn btn-primary btn-sm">查找最短事件链</button>
+        <button id="clear-path-btn" class="btn btn-ghost btn-sm">清除高亮</button>
+        <div id="path-result-text" class="path-result-text"></div>
+      </div>
+    </section>
+
+    <!-- 时间与阵营过滤栏 -->
+    <section class="filter-bar">
+      <div class="time-filter">
+        <span class="filter-label">时间区间：</span>
+        <input id="year-min-input" type="number" class="year-input" />
+        <span class="time-sep">—</span>
+        <input id="year-max-input" type="number" class="year-input" />
+        <span class="unit">年</span>
+        <input id="year-min-range" type="range" class="range-slider" />
+        <input id="year-max-range" type="range" class="range-slider" />
+        <button id="reset-time-btn" class="btn btn-ghost btn-xs">全部时间</button>
+      </div>
+      <div id="faction-filters" class="faction-filters"></div>
+    </section>
+
+    <!-- 主工作区：图谱 + 时间轴 + 右侧溯源抽屉 -->
+    <main class="workspace">
+      <div class="center-stage">
+        <div class="graph-wrapper">
+          <div id="graph-container"></div>
+          <div class="graph-hint">
+            <span>● 圆形：人物</span>
+            <span>◆ 菱形：事件</span>
+            <span>单击节点/连线查看史料溯源 · 滚轮缩放</span>
+          </div>
+        </div>
+
+        <!-- 底部时序事件轴 -->
+        <section class="timeline-panel">
+          <div class="timeline-header">
+            <h2>时序事件轴</h2>
+            <span id="timeline-count" class="timeline-count">0 件史事</span>
+          </div>
+          <div id="timeline-track" class="timeline-track"></div>
+        </section>
+      </div>
+
+      <!-- 右侧史料溯源详情面板 -->
+      <aside id="detail-panel" class="detail-panel">
+        <div class="detail-empty">
+          <div class="empty-icon">📜</div>
+          <h3>点击图谱节点或时间轴事件</h3>
+          <p>此处将展示人物生平、别名消歧记录、事件参与者角色、史料原文引证（Citations）及文献异同（Conflicts）。</p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- 离线/file:// 协议兜底数据 -->
+  <script src="data/sample-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

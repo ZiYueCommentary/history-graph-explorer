@@ -1,0 +1,903 @@
+(() => {
+  const FACTION_PALETTE = [
+    '#9b2c2c', // 朱红
+    '#1d4ed8', // 群青
+    '#047857', // 松绿
+    '#7c3aed', // 紫棠
+    '#b45309', // 赭石
+    '#0f766e'  // 青碧
+  ];
+
+  const state = {
+    data: null,
+    mode: 'bipartite', // 'bipartite' | 'cooccurrence'
+    yearMin: 0,
+    yearMax: 9999,
+    dataMinYear: 0,
+    dataMaxYear: 9999,
+    activeFactions: new Set(),
+    allFactions: [],
+    factionColorMap: {},
+    selectedId: null,
+    highlightedPathNodes: new Set(),
+    highlightedPathEdges: new Set(),
+    fuse: null,
+    chart: null
+  };
+
+  const els = {
+    datasetTitle: document.getElementById('dataset-title'),
+    datasetStats: document.getElementById('dataset-stats'),
+    searchInput: document.getElementById('search-input'),
+    searchResults: document.getElementById('search-results'),
+    modeButtons: document.querySelectorAll('.seg-btn'),
+    togglePathBtn: document.getElementById('toggle-path-finder'),
+    pathBar: document.getElementById('path-finder-bar'),
+    pathStart: document.getElementById('path-start'),
+    pathEnd: document.getElementById('path-end'),
+    runPathBtn: document.getElementById('run-path-btn'),
+    clearPathBtn: document.getElementById('clear-path-btn'),
+    pathResultText: document.getElementById('path-result-text'),
+    fileImport: document.getElementById('file-import'),
+    resetDataBtn: document.getElementById('reset-data-btn'),
+    yearMinInput: document.getElementById('year-min-input'),
+    yearMaxInput: document.getElementById('year-max-input'),
+    yearMinRange: document.getElementById('year-min-range'),
+    yearMaxRange: document.getElementById('year-max-range'),
+    resetTimeBtn: document.getElementById('reset-time-btn'),
+    factionFilters: document.getElementById('faction-filters'),
+    graphContainer: document.getElementById('graph-container'),
+    timelineCount: document.getElementById('timeline-count'),
+    timelineTrack: document.getElementById('timeline-track'),
+    detailPanel: document.getElementById('detail-panel')
+  };
+
+  function escapeHtml(str) {
+    if (str === null || str === undefined) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function initChart() {
+    if (!window.echarts) {
+      els.graphContainer.innerHTML =
+        '<div style="padding:24px;color:#9b2c2c;">ECharts 未能从 jsDelivr CDN 加载，请检查网络连接。</div>';
+      return;
+    }
+    state.chart = window.echarts.init(els.graphContainer);
+    state.chart.on('click', (params) => {
+      if (params.dataType === 'node') {
+        const node = params.data;
+        state.selectedId = node.id;
+        if (node.nodeKind === 'person') {
+          renderPersonDetail(node.id);
+        } else if (node.nodeKind === 'event') {
+          renderEventDetail(node.id);
+        }
+        renderTimeline();
+      } else if (params.dataType === 'edge') {
+        renderEdgeDetail(params.data);
+      }
+    });
+    window.addEventListener('resize', () => {
+      if (state.chart) state.chart.resize();
+    });
+  }
+
+  async function loadInitialData() {
+    try {
+      const resp = await fetch('./data/sample-data.json');
+      if (resp.ok) {
+        const json = await resp.json();
+        applyDataset(json);
+        return;
+      }
+    } catch (_) {
+      // file:// 协议下 fetch 可能被 CORS 拦截，自动回退到 sample-data.js
+    }
+    if (window.DEFAULT_HISTORY_DATA) {
+      applyDataset(window.DEFAULT_HISTORY_DATA);
+    } else {
+      alert('无法加载示例数据，请通过“导入 JSON”加载数据包。');
+    }
+  }
+
+  function applyDataset(rawData) {
+    if (!rawData || !rawData.persons || !rawData.events) {
+      alert('JSON 格式不符合规范：必须包含 persons 和 events 对象。');
+      return;
+    }
+    state.data = {
+      meta: rawData.meta || { title: '未命名史料图谱' },
+      persons: rawData.persons,
+      events: rawData.events,
+      relations: rawData.relations || {},
+      conflicts: rawData.conflicts || []
+    };
+    state.selectedId = null;
+    clearPathHighlight();
+
+    // 统计与时间范围
+    const persons = Object.values(state.data.persons);
+    const events = Object.values(state.data.events);
+    els.datasetTitle.textContent = state.data.meta.title || '史料人物事件图谱';
+    els.datasetStats.textContent = `${persons.length} 位人物 · ${events.length} 件史事`;
+
+    const years = events
+      .map((e) => (e.time && typeof e.time.year === 'number' ? e.time.year : null))
+      .filter((y) => y !== null);
+    const minY = state.data.meta.time_range?.min_year ?? (years.length ? Math.min(...years) : 0);
+    const maxY = state.data.meta.time_range?.max_year ?? (years.length ? Math.max(...years) : 2026);
+    state.dataMinYear = minY;
+    state.dataMaxYear = maxY;
+    state.yearMin = minY;
+    state.yearMax = maxY;
+    syncTimeControls();
+
+    // 阵营提取与配色
+    const factions = Array.from(new Set(persons.map((p) => p.faction || '其他')));
+    state.allFactions = factions;
+    state.activeFactions = new Set(factions);
+    state.factionColorMap = {};
+    factions.forEach((f, idx) => {
+      state.factionColorMap[f] = FACTION_PALETTE[idx % FACTION_PALETTE.length];
+    });
+    renderFactionFilters();
+
+    // 初始化搜索索引与路径选择器
+    buildSearchIndex();
+    populatePathSelectors();
+    renderAll();
+    resetDetailPanel();
+  }
+
+  function syncTimeControls() {
+    [els.yearMinRange, els.yearMaxRange].forEach((slider) => {
+      slider.min = state.dataMinYear;
+      slider.max = state.dataMaxYear;
+    });
+    els.yearMinInput.value = state.yearMin;
+    els.yearMaxInput.value = state.yearMax;
+    els.yearMinRange.value = state.yearMin;
+    els.yearMaxRange.value = state.yearMax;
+  }
+
+  function renderFactionFilters() {
+    els.factionFilters.innerHTML = '';
+    const label = document.createElement('span');
+    label.className = 'filter-label';
+    label.textContent = '阵营/分类：';
+    els.factionFilters.appendChild(label);
+
+    state.allFactions.forEach((faction) => {
+      const btn = document.createElement('button');
+      btn.className = `faction-chip ${state.activeFactions.has(faction) ? 'active' : ''}`;
+      btn.textContent = faction;
+      btn.style.borderLeft = `4px solid ${state.factionColorMap[faction]}`;
+      btn.addEventListener('click', () => {
+        if (state.activeFactions.has(faction)) {
+          if (state.activeFactions.size > 1) {
+            state.activeFactions.delete(faction);
+          }
+        } else {
+          state.activeFactions.add(faction);
+        }
+        renderFactionFilters();
+        renderAll();
+      });
+      els.factionFilters.appendChild(btn);
+    });
+  }
+
+  function buildSearchIndex() {
+    if (!window.Fuse) return;
+    const docs = [];
+    Object.values(state.data.persons).forEach((p) => {
+      docs.push({
+        kind: 'person',
+        id: p.id,
+        title: p.name,
+        aliases: (p.aliases || []).join(' '),
+        sub: `${p.faction || '未分类'} · ${(p.aliases || []).slice(0, 3).join(' / ')}`,
+        extra: p.summary || ''
+      });
+    });
+    Object.values(state.data.events).forEach((e) => {
+      docs.push({
+        kind: 'event',
+        id: e.id,
+        title: e.title,
+        aliases: e.location || '',
+        sub: `${e.time?.raw || ''} · ${e.location || ''}`,
+        extra: e.summary || ''
+      });
+    });
+    state.fuse = new window.Fuse(docs, {
+      keys: ['title', 'aliases', 'extra'],
+      threshold: 0.35,
+      includeScore: true
+    });
+  }
+
+  function populatePathSelectors() {
+    const persons = Object.values(state.data.persons);
+    const optionsHtml = persons
+      .map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}（${escapeHtml(p.faction || '')}）</option>`)
+      .join('');
+    els.pathStart.innerHTML = optionsHtml;
+    els.pathEnd.innerHTML = optionsHtml;
+    if (persons.length >= 2) {
+      els.pathStart.selectedIndex = 0;
+      els.pathEnd.selectedIndex = persons.length - 1;
+    }
+  }
+
+  function getFilteredData() {
+    const persons = Object.values(state.data.persons).filter((p) =>
+      state.activeFactions.has(p.faction || '其他')
+    );
+    const visiblePersonIds = new Set(persons.map((p) => p.id));
+
+    const events = Object.values(state.data.events)
+      .filter((e) => {
+        const y = e.time?.year;
+        const inTime = typeof y !== 'number' || (y >= state.yearMin && y <= state.yearMax);
+        if (!inTime) return false;
+        // 至少有一位参与者在可见阵营中
+        return (e.participants || []).some((pt) => visiblePersonIds.has(pt.person_id));
+      })
+      .sort((a, b) => (a.time?.sort_key ?? a.time?.year ?? 0) - (b.time?.sort_key ?? b.time?.year ?? 0));
+
+    return { persons, visiblePersonIds, events };
+  }
+
+  function renderAll() {
+    renderGraph();
+    renderTimeline();
+  }
+
+  function renderGraph() {
+    if (!state.chart || !state.data) return;
+    const { persons, visiblePersonIds, events } = getFilteredData();
+    const hasPath = state.highlightedPathNodes.size > 0;
+
+    const nodes = [];
+    const links = [];
+
+    if (state.mode === 'bipartite') {
+      persons.forEach((p) => {
+        const isHighlighted = !hasPath || state.highlightedPathNodes.has(p.id);
+        nodes.push({
+          id: p.id,
+          name: p.name,
+          nodeKind: 'person',
+          symbol: 'circle',
+          symbolSize: 38,
+          itemStyle: {
+            color: state.factionColorMap[p.faction || '其他'] || '#9b2c2c',
+            opacity: isHighlighted ? 1 : 0.2,
+            borderColor: state.highlightedPathNodes.has(p.id) ? '#f59e0b' : '#ffffff',
+            borderWidth: state.highlightedPathNodes.has(p.id) ? 3 : 2
+          },
+          label: { show: true, position: 'bottom', fontSize: 12, fontWeight: 600 }
+        });
+      });
+
+      events.forEach((e) => {
+        const isHighlighted = !hasPath || state.highlightedPathNodes.has(e.id);
+        nodes.push({
+          id: e.id,
+          name: e.title,
+          nodeKind: 'event',
+          symbol: 'diamond',
+          symbolSize: 28,
+          itemStyle: {
+            color: '#d97706',
+            opacity: isHighlighted ? 1 : 0.2,
+            borderColor: state.highlightedPathNodes.has(e.id) ? '#9b2c2c' : '#ffffff',
+            borderWidth: state.highlightedPathNodes.has(e.id) ? 3 : 1.5
+          },
+          label: { show: true, position: 'top', fontSize: 11, color: '#78350f' }
+        });
+
+        (e.participants || []).forEach((pt) => {
+          if (!visiblePersonIds.has(pt.person_id)) return;
+          const edgeKey1 = `${pt.person_id}--${e.id}`;
+          const edgeKey2 = `${e.id}--${pt.person_id}`;
+          const edgeHighlighted =
+            !hasPath ||
+            state.highlightedPathEdges.has(edgeKey1) ||
+            state.highlightedPathEdges.has(edgeKey2);
+
+          links.push({
+            source: pt.person_id,
+            target: e.id,
+            edgeKind: 'participation',
+            role: pt.role,
+            eventId: e.id,
+            personId: pt.person_id,
+            lineStyle: {
+              color: edgeHighlighted && hasPath ? '#9b2c2c' : '#cbd5e1',
+              width: edgeHighlighted && hasPath ? 3 : 1.5,
+              opacity: edgeHighlighted ? 0.9 : 0.15
+            }
+          });
+        });
+      });
+    } else {
+      // 人物共现关系网
+      persons.forEach((p) => {
+        const isHighlighted = !hasPath || state.highlightedPathNodes.has(p.id);
+        nodes.push({
+          id: p.id,
+          name: p.name,
+          nodeKind: 'person',
+          symbol: 'circle',
+          symbolSize: 40,
+          itemStyle: {
+            color: state.factionColorMap[p.faction || '其他'] || '#9b2c2c',
+            opacity: isHighlighted ? 1 : 0.2,
+            borderColor: '#ffffff',
+            borderWidth: 2
+          },
+          label: { show: true, position: 'bottom', fontSize: 12, fontWeight: 600 }
+        });
+      });
+
+      const pairMap = new Map();
+      events.forEach((e) => {
+        const pts = (e.participants || [])
+          .map((pt) => pt.person_id)
+          .filter((id) => visiblePersonIds.has(id));
+        for (let i = 0; i < pts.length; i++) {
+          for (let j = i + 1; j < pts.length; j++) {
+            const [a, b] = [pts[i], pts[j]].sort();
+            const key = `${a}__${b}`;
+            if (!pairMap.has(key)) {
+              pairMap.set(key, { source: a, target: b, eventIds: [], staticLabels: [] });
+            }
+            pairMap.get(key).eventIds.push(e.id);
+          }
+        }
+      });
+
+      Object.values(state.data.relations || {}).forEach((rel) => {
+        if (!visiblePersonIds.has(rel.source) || !visiblePersonIds.has(rel.target)) return;
+        const [a, b] = [rel.source, rel.target].sort();
+        const key = `${a}__${b}`;
+        if (!pairMap.has(key)) {
+          pairMap.set(key, { source: a, target: b, eventIds: [], staticLabels: [] });
+        }
+        pairMap.get(key).staticLabels.push(rel);
+      });
+
+      pairMap.forEach((item) => {
+        const weight = item.eventIds.length;
+        links.push({
+          source: item.source,
+          target: item.target,
+          edgeKind: 'cooccurrence',
+          eventIds: item.eventIds,
+          staticRelations: item.staticLabels,
+          lineStyle: {
+            width: Math.min(1.5 + weight * 1.3, 7),
+            color: weight > 0 ? '#9b2c2c' : '#94a3b8',
+            type: weight > 0 ? 'solid' : 'dashed',
+            opacity: 0.75
+          }
+        });
+      });
+    }
+
+    state.chart.setOption(
+      {
+        tooltip: {
+          trigger: 'item',
+          formatter: (params) => {
+            if (params.dataType === 'node') {
+              if (params.data.nodeKind === 'person') {
+                const p = state.data.persons[params.data.id];
+                return `<strong>${escapeHtml(p.name)}</strong>（${escapeHtml(p.faction || '')}）<br/>别名：${escapeHtml((p.aliases || []).join('、') || '无')}`;
+              }
+              const e = state.data.events[params.data.id];
+              return `<strong>${escapeHtml(e.title)}</strong><br/>时间：${escapeHtml(e.time?.raw || '')}<br/>地点：${escapeHtml(e.location || '')}`;
+            }
+            if (params.dataType === 'edge') {
+              if (params.data.edgeKind === 'participation') {
+                const p = state.data.persons[params.data.personId];
+                const e = state.data.events[params.data.eventId];
+                return `${escapeHtml(p?.name)} → ${escapeHtml(e?.title)}<br/>角色：${escapeHtml(params.data.role || '参与者')}`;
+              }
+              const cnt = params.data.eventIds?.length || 0;
+              return `共同参与 ${cnt} 件史事（点击查看详情）`;
+            }
+            return '';
+          }
+        },
+        series: [
+          {
+            type: 'graph',
+            layout: 'force',
+            roam: true,
+            draggable: true,
+            force: {
+              repulsion: state.mode === 'bipartite' ? 360 : 420,
+              edgeLength: state.mode === 'bipartite' ? [70, 140] : [90, 180],
+              gravity: 0.08
+            },
+            emphasis: {
+              focus: 'adjacency',
+              lineStyle: { width: 4 }
+            },
+            data: nodes,
+            links: links
+          }
+        ]
+      },
+      true
+    );
+  }
+
+  function renderTimeline() {
+    const { events } = getFilteredData();
+    els.timelineCount.textContent = `${events.length} 件史事`;
+    els.timelineTrack.innerHTML = '';
+
+    if (events.length === 0) {
+      els.timelineTrack.innerHTML =
+        '<div style="color:#6b7280;font-size:12px;padding:12px;">当前时间区间或阵营条件下暂无事件。</div>';
+      return;
+    }
+
+    events.forEach((e) => {
+      const card = document.createElement('div');
+      card.className = `timeline-card ${state.selectedId === e.id ? 'selected' : ''}`;
+      const participantNames = (e.participants || [])
+        .map((pt) => state.data.persons[pt.person_id]?.name)
+        .filter(Boolean)
+        .slice(0, 4)
+        .join('、');
+      card.innerHTML = `
+        <div>
+          <div class="timeline-year">${escapeHtml(e.time?.raw || e.time?.year || '时间不详')}</div>
+          <div class="timeline-title" title="${escapeHtml(e.title)}">${escapeHtml(e.title)}</div>
+        </div>
+        <div class="timeline-meta">${escapeHtml(e.location || '')} · ${escapeHtml(participantNames)}</div>
+      `;
+      card.addEventListener('click', () => {
+        state.selectedId = e.id;
+        renderEventDetail(e.id);
+        renderTimeline();
+        focusNodeInChart(e.id);
+      });
+      els.timelineTrack.appendChild(card);
+    });
+  }
+
+  function focusNodeInChart(nodeId) {
+    if (!state.chart) return;
+    state.chart.dispatchAction({ type: 'downplay', seriesIndex: 0 });
+    state.chart.dispatchAction({ type: 'highlight', seriesIndex: 0, name: state.data.persons[nodeId]?.name || state.data.events[nodeId]?.title });
+  }
+
+  function resetDetailPanel() {
+    els.detailPanel.innerHTML = `
+      <div class="detail-empty">
+        <div class="empty-icon">📜</div>
+        <h3>点击图谱节点或时间轴事件</h3>
+        <p>此处将展示人物生平、别名消歧记录、事件参与者角色、史料原文引证（Citations）及文献异同（Conflicts）。</p>
+      </div>
+    `;
+  }
+
+  function renderPersonDetail(personId) {
+    const p = state.data.persons[personId];
+    if (!p) return;
+
+    const personEvents = Object.values(state.data.events)
+      .filter((e) => (e.participants || []).some((pt) => pt.person_id === personId))
+      .sort((a, b) => (a.time?.sort_key ?? a.time?.year ?? 0) - (b.time?.sort_key ?? b.time?.year ?? 0));
+
+    const personRelations = Object.values(state.data.relations || {}).filter(
+      (r) => r.source === personId || r.target === personId
+    );
+
+    const aliasesHtml = (p.aliases || []).map((a) => `<span class="tag">${escapeHtml(a)}</span>`).join('') || '<span class="tag">无</span>';
+    const titlesHtml = (p.attributes?.titles || []).map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join('');
+
+    const eventsHtml = personEvents
+      .map((e) => {
+        const pt = e.participants.find((item) => item.person_id === personId);
+        return `
+          <div class="list-card" data-jump-event="${escapeHtml(e.id)}">
+            <div class="list-card-title">${escapeHtml(e.title)}</div>
+            <div class="list-card-sub">${escapeHtml(e.time?.raw || '')} · 角色：${escapeHtml(pt?.role || '参与')}</div>
+          </div>
+        `;
+      })
+      .join('');
+
+    const relationsHtml = personRelations
+      .map((r) => {
+        const otherId = r.source === personId ? r.target : r.source;
+        const other = state.data.persons[otherId];
+        return `
+          <div class="list-card" data-jump-person="${escapeHtml(otherId)}">
+            <div class="list-card-title">${escapeHtml(other?.name || otherId)}（${escapeHtml(r.label)}）</div>
+            <div class="list-card-sub">${escapeHtml(r.citation || '')}</div>
+          </div>
+        `;
+      })
+      .join('');
+
+    els.detailPanel.innerHTML = `
+      <div class="detail-section">
+        <span class="badge badge-person">人物节点</span>
+        <h2 class="detail-title" style="margin-top:6px;">${escapeHtml(p.name)}</h2>
+        <div class="detail-subtitle">
+          ${escapeHtml(p.era || p.faction || '')} · 生卒：${escapeHtml(p.birth_year ?? '?')} — ${escapeHtml(p.death_year ?? '?')}
+          ${p.attributes?.origin ? ` · 籍贯：${escapeHtml(p.attributes.origin)}` : ''}
+        </div>
+        <p style="font-size:13px;">${escapeHtml(p.summary || '')}</p>
+      </div>
+
+      <div class="detail-section">
+        <div class="section-label">别名 / 字号 / 谥号（消歧索引）</div>
+        <div class="tag-list">${aliasesHtml}</div>
+        ${titlesHtml ? `<div class="section-label" style="margin-top:10px;">历任官职 / 爵位</div><div class="tag-list">${titlesHtml}</div>` : ''}
+      </div>
+
+      <div class="detail-section">
+        <div class="section-label">参与史事（${personEvents.length}）</div>
+        <div class="clickable-list">${eventsHtml || '<div class="list-card-sub">暂无记录</div>'}</div>
+      </div>
+
+      ${relationsHtml ? `
+        <div class="detail-section">
+          <div class="section-label">静态关系（${personRelations.length}）</div>
+          <div class="clickable-list">${relationsHtml}</div>
+        </div>
+      ` : ''}
+    `;
+
+    bindDetailJumpHandlers();
+  }
+
+  function renderEventDetail(eventId) {
+    const e = state.data.events[eventId];
+    if (!e) return;
+
+    const participantsHtml = (e.participants || [])
+      .map((pt) => {
+        const p = state.data.persons[pt.person_id];
+        return `
+          <div class="list-card" data-jump-person="${escapeHtml(pt.person_id)}">
+            <div class="list-card-title">${escapeHtml(p?.name || pt.person_id)} · <span style="color:var(--accent);">${escapeHtml(pt.role || '参与者')}</span></div>
+            <div class="list-card-sub">史料原称：${escapeHtml(pt.alias_used || p?.name || '')}</div>
+          </div>
+        `;
+      })
+      .join('');
+
+    const citationsHtml = (e.citations || [])
+      .map(
+        (c) => `
+        <div class="citation-box">
+          <div class="citation-source">${escapeHtml(c.source || '未知出处')} ${c.confidence ? `（可信度：${escapeHtml(c.confidence)}）` : ''}</div>
+          <div class="citation-quote">“${escapeHtml(c.quote || '')}”</div>
+        </div>
+      `
+      )
+      .join('');
+
+    const conflicts = (state.data.conflicts || []).filter((cf) => cf.target_id === eventId);
+    const conflictsHtml = conflicts
+      .map(
+        (cf) => `
+        <div class="conflict-box">
+          <div class="conflict-title">存疑字段：${escapeHtml(cf.field)}</div>
+          ${(cf.claims || [])
+            .map((cl) => `<div class="conflict-claim">• <strong>${escapeHtml(cl.source)}</strong>：${escapeHtml(cl.claim)}</div>`)
+            .join('')}
+          ${cf.note ? `<div class="list-card-sub" style="margin-top:4px;">按语：${escapeHtml(cf.note)}</div>` : ''}
+        </div>
+      `
+      )
+      .join('');
+
+    els.detailPanel.innerHTML = `
+      <div class="detail-section">
+        <span class="badge badge-event">历史事件</span>
+        <h2 class="detail-title" style="margin-top:6px;">${escapeHtml(e.title)}</h2>
+        <div class="detail-subtitle">
+          时间：${escapeHtml(e.time?.raw || e.time?.year || '')}<br/>
+          地点：${escapeHtml(e.location || '未详')}
+        </div>
+        <p style="font-size:13px;">${escapeHtml(e.summary || '')}</p>
+      </div>
+
+      <div class="detail-section">
+        <div class="section-label">涉事人物与角色（${(e.participants || []).length}）</div>
+        <div class="clickable-list">${participantsHtml}</div>
+      </div>
+
+      <div class="detail-section">
+        <div class="section-label">史料溯源（Citations）</div>
+        ${citationsHtml || '<div class="list-card-sub">暂无原文引证</div>'}
+      </div>
+
+      ${conflictsHtml ? `
+        <div class="detail-section">
+          <div class="section-label">史料异同 / 存疑（Conflicts）</div>
+          ${conflictsHtml}
+        </div>
+      ` : ''}
+    `;
+
+    bindDetailJumpHandlers();
+  }
+
+  function renderEdgeDetail(edge) {
+    if (edge.edgeKind === 'participation') {
+      renderEventDetail(edge.eventId);
+      return;
+    }
+    const p1 = state.data.persons[edge.source];
+    const p2 = state.data.persons[edge.target];
+    const sharedEventsHtml = (edge.eventIds || [])
+      .map((eid) => {
+        const e = state.data.events[eid];
+        return `
+          <div class="list-card" data-jump-event="${escapeHtml(eid)}">
+            <div class="list-card-title">${escapeHtml(e?.title || eid)}</div>
+            <div class="list-card-sub">${escapeHtml(e?.time?.raw || '')} · ${escapeHtml(e?.location || '')}</div>
+          </div>
+        `;
+      })
+      .join('');
+
+    const staticHtml = (edge.staticRelations || [])
+      .map(
+        (r) => `
+        <div class="citation-box">
+          <div class="citation-source">静态关系：${escapeHtml(r.label)}</div>
+          <div class="citation-quote">${escapeHtml(r.citation || '')}</div>
+        </div>
+      `
+      )
+      .join('');
+
+    els.detailPanel.innerHTML = `
+      <div class="detail-section">
+        <span class="badge badge-person">人物关联</span>
+        <h2 class="detail-title" style="margin-top:6px;">${escapeHtml(p1?.name)} ⇄ ${escapeHtml(p2?.name)}</h2>
+        <div class="detail-subtitle">共在 ${(edge.eventIds || []).length} 件史事中产生交集</div>
+      </div>
+      ${staticHtml ? `<div class="detail-section"><div class="section-label">背景关系</div>${staticHtml}</div>` : ''}
+      <div class="detail-section">
+        <div class="section-label">共同参与的史事</div>
+        <div class="clickable-list">${sharedEventsHtml || '<div class="list-card-sub">暂无共同事件</div>'}</div>
+      </div>
+    `;
+    bindDetailJumpHandlers();
+  }
+
+  function bindDetailJumpHandlers() {
+    els.detailPanel.querySelectorAll('[data-jump-person]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const pid = el.getAttribute('data-jump-person');
+        state.selectedId = pid;
+        renderPersonDetail(pid);
+        focusNodeInChart(pid);
+      });
+    });
+    els.detailPanel.querySelectorAll('[data-jump-event]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const eid = el.getAttribute('data-jump-event');
+        state.selectedId = eid;
+        renderEventDetail(eid);
+        renderTimeline();
+        focusNodeInChart(eid);
+      });
+    });
+  }
+
+  // BFS 查找两个人通过事件串联的最短路径
+  function findShortestPath(startPersonId, endPersonId) {
+    if (startPersonId === endPersonId) {
+      return [startPersonId];
+    }
+    const adj = new Map();
+    const addEdge = (u, v) => {
+      if (!adj.has(u)) adj.set(u, []);
+      adj.get(u).push(v);
+    };
+    Object.values(state.data.events).forEach((e) => {
+      (e.participants || []).forEach((pt) => {
+        addEdge(pt.person_id, e.id);
+        addEdge(e.id, pt.person_id);
+      });
+    });
+
+    const queue = [[startPersonId]];
+    const visited = new Set([startPersonId]);
+    while (queue.length > 0) {
+      const path = queue.shift();
+      const curr = path[path.length - 1];
+      const neighbors = adj.get(curr) || [];
+      for (const nxt of neighbors) {
+        if (visited.has(nxt)) continue;
+        const nextPath = [...path, nxt];
+        if (nxt === endPersonId) return nextPath;
+        visited.add(nxt);
+        queue.push(nextPath);
+      }
+    }
+    return null;
+  }
+
+  function clearPathHighlight() {
+    state.highlightedPathNodes.clear();
+    state.highlightedPathEdges.clear();
+    els.pathResultText.textContent = '';
+  }
+
+  function bindEvents() {
+    // 视图模式切换
+    els.modeButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        els.modeButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.mode = btn.dataset.mode;
+        renderGraph();
+      });
+    });
+
+    // 路径查找栏开关
+    els.togglePathBtn.addEventListener('click', () => {
+      els.pathBar.classList.toggle('hidden');
+    });
+
+    els.runPathBtn.addEventListener('click', () => {
+      const startId = els.pathStart.value;
+      const endId = els.pathEnd.value;
+      const path = findShortestPath(startId, endId);
+      clearPathHighlight();
+      if (!path) {
+        els.pathResultText.textContent = '未找到串联路径（两者暂无共同事件链）。';
+        renderGraph();
+        return;
+      }
+      for (let i = 0; i < path.length; i++) {
+        state.highlightedPathNodes.add(path[i]);
+        if (i < path.length - 1) {
+          state.highlightedPathEdges.add(`${path[i]}--${path[i + 1]}`);
+        }
+      }
+      const readable = path
+        .map((id) => state.data.persons[id]?.name || `【${state.data.events[id]?.title || id}】`)
+        .join(' → ');
+      els.pathResultText.textContent = `串联路径：${readable}`;
+      // 路径高亮在人物-事件图模式下最直观
+      if (state.mode !== 'bipartite') {
+        state.mode = 'bipartite';
+        els.modeButtons.forEach((b) => b.classList.toggle('active', b.dataset.mode === 'bipartite'));
+      }
+      renderGraph();
+    });
+
+    els.clearPathBtn.addEventListener('click', () => {
+      clearPathHighlight();
+      renderGraph();
+    });
+
+    // 搜索框
+    els.searchInput.addEventListener('input', () => {
+      const q = els.searchInput.value.trim();
+      if (!q || !state.fuse) {
+        els.searchResults.classList.add('hidden');
+        return;
+      }
+      const hits = state.fuse.search(q).slice(0, 8);
+      if (hits.length === 0) {
+        els.searchResults.innerHTML = '<div class="search-item"><span class="search-item-sub">无匹配结果</span></div>';
+      } else {
+        els.searchResults.innerHTML = hits
+          .map(({ item }) => `
+            <div class="search-item" data-kind="${escapeHtml(item.kind)}" data-id="${escapeHtml(item.id)}">
+              <div>
+                <div class="search-item-main">${escapeHtml(item.title)}</div>
+                <div class="search-item-sub">${escapeHtml(item.sub)}</div>
+              </div>
+              <span class="badge ${item.kind === 'person' ? 'badge-person' : 'badge-event'}">
+                ${item.kind === 'person' ? '人物' : '事件'}
+              </span>
+            </div>
+          `)
+          .join('');
+      }
+      els.searchResults.classList.remove('hidden');
+
+      els.searchResults.querySelectorAll('.search-item[data-id]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const kind = el.getAttribute('data-kind');
+          const id = el.getAttribute('data-id');
+          state.selectedId = id;
+          els.searchResults.classList.add('hidden');
+          if (kind === 'person') renderPersonDetail(id);
+          else renderEventDetail(id);
+          renderTimeline();
+          focusNodeInChart(id);
+        });
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!els.searchInput.contains(e.target) && !els.searchResults.contains(e.target)) {
+        els.searchResults.classList.add('hidden');
+      }
+    });
+
+    // 时间过滤联动
+    const updateTimeFromInputs = () => {
+      const minV = Number(els.yearMinInput.value);
+      const maxV = Number(els.yearMaxInput.value);
+      state.yearMin = Math.min(minV, maxV);
+      state.yearMax = Math.max(minV, maxV);
+      els.yearMinRange.value = state.yearMin;
+      els.yearMaxRange.value = state.yearMax;
+      renderAll();
+    };
+    els.yearMinInput.addEventListener('change', updateTimeFromInputs);
+    els.yearMaxInput.addEventListener('change', updateTimeFromInputs);
+
+    els.yearMinRange.addEventListener('input', () => {
+      const v = Number(els.yearMinRange.value);
+      state.yearMin = Math.min(v, state.yearMax);
+      els.yearMinInput.value = state.yearMin;
+      renderAll();
+    });
+    els.yearMaxRange.addEventListener('input', () => {
+      const v = Number(els.yearMaxRange.value);
+      state.yearMax = Math.max(v, state.yearMin);
+      els.yearMaxInput.value = state.yearMax;
+      renderAll();
+    });
+    els.resetTimeBtn.addEventListener('click', () => {
+      state.yearMin = state.dataMinYear;
+      state.yearMax = state.dataMaxYear;
+      syncTimeControls();
+      renderAll();
+    });
+
+    // 导入 JSON
+    els.fileImport.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          applyDataset(parsed);
+        } catch (err) {
+          alert('JSON 解析失败：' + err.message);
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+      e.target.value = '';
+    });
+
+    // 重置示例数据
+    els.resetDataBtn.addEventListener('click', () => {
+      loadInitialData();
+    });
+  }
+
+  initChart();
+  bindEvents();
+  loadInitialData();
+})();
