@@ -616,30 +616,14 @@
         });
       });
     } else {
-      // 人物共现关系网
-      persons.forEach((p) => {
-        const isHighlighted = !hasPath || state.highlightedPathNodes.has(p.id);
-        nodes.push({
-          id: p.id,
-          name: p.name,
-          nodeKind: 'person',
-          symbol: 'circle',
-          symbolSize: 40,
-          itemStyle: {
-            color: state.factionColorMap[p.faction || '其他'] || '#9b2c2c',
-            opacity: isHighlighted ? 1 : 0.2,
-            borderColor: '#ffffff',
-            borderWidth: 2
-          },
-          label: { show: true, position: 'bottom', fontSize: 12, fontWeight: 600 }
-        });
-      });
-
+      // 人物共现关系网：按阵营排序采用环形和弦布局，避免力导向交叉成一团
       const pairMap = new Map();
+      const degreeMap = new Map();
       events.forEach((e) => {
         const pts = (e.participants || [])
           .map((pt) => pt.person_id)
           .filter((id) => visiblePersonIds.has(id));
+        pts.forEach((id) => degreeMap.set(id, (degreeMap.get(id) || 0) + 1));
         for (let i = 0; i < pts.length; i++) {
           for (let j = i + 1; j < pts.length; j++) {
             const [a, b] = [pts[i], pts[j]].sort();
@@ -662,8 +646,38 @@
         pairMap.get(key).staticLabels.push(rel);
       });
 
+      const sortedPersons = [...persons].sort((a, b) =>
+        (a.faction || '其他').localeCompare(b.faction || '其他', 'zh-CN')
+      );
+
+      sortedPersons.forEach((p) => {
+        const isHighlighted = !hasPath || state.highlightedPathNodes.has(p.id);
+        const deg = degreeMap.get(p.id) || 0;
+        nodes.push({
+          id: p.id,
+          name: p.name,
+          nodeKind: 'person',
+          symbol: 'circle',
+          symbolSize: Math.min(26 + deg * 4, 48),
+          itemStyle: {
+            color: state.factionColorMap[p.faction || '其他'] || '#9b2c2c',
+            opacity: isHighlighted ? 1 : 0.2,
+            borderColor: '#ffffff',
+            borderWidth: 2
+          },
+          label: {
+            show: true,
+            position: 'right',
+            fontSize: 12,
+            fontWeight: 600,
+            color: '#1f2937'
+          }
+        });
+      });
+
       pairMap.forEach((item) => {
         const weight = item.eventIds.length;
+        const hasStatic = item.staticLabels.length > 0;
         links.push({
           source: item.source,
           target: item.target,
@@ -671,14 +685,17 @@
           eventIds: item.eventIds,
           staticRelations: item.staticLabels,
           lineStyle: {
-            width: Math.min(1.5 + weight * 1.3, 7),
-            color: weight > 0 ? '#9b2c2c' : '#94a3b8',
+            width: Math.min(1.2 + weight * 1.1, 6),
+            color: hasStatic ? '#9b2c2c' : weight > 1 ? '#b45309' : '#94a3b8',
             type: weight > 0 ? 'solid' : 'dashed',
-            opacity: 0.75
+            opacity: hasStatic || weight > 1 ? 0.58 : 0.32,
+            curveness: 0.25
           }
         });
       });
     }
+
+    const isCooccurrence = state.mode === 'cooccurrence';
 
     state.chart.setOption(
       {
@@ -699,8 +716,13 @@
                 const e = state.data.events[params.data.eventId];
                 return `${escapeHtml(p?.name)} → ${escapeHtml(e?.title)}<br/>角色：${escapeHtml(params.data.role || '参与者')}`;
               }
+              const p1 = state.data.persons[params.data.source];
+              const p2 = state.data.persons[params.data.target];
+              const relText = (params.data.staticRelations || []).map((r) => r.label).join(' / ');
               const cnt = params.data.eventIds?.length || 0;
-              return `共同参与 ${cnt} 件史事（点击查看详情）`;
+              return `<strong>${escapeHtml(p1?.name)} ⇄ ${escapeHtml(p2?.name)}</strong>${
+                relText ? `<br/>关系：${escapeHtml(relText)}` : ''
+              }<br/>共同参与 ${cnt} 件史事（点击查看详情）`;
             }
             return '';
           }
@@ -708,17 +730,21 @@
         series: [
           {
             type: 'graph',
-            layout: 'force',
+            layout: isCooccurrence ? 'circular' : 'force',
+            circular: isCooccurrence ? { rotateLabel: true } : undefined,
             roam: true,
-            draggable: true,
-            force: {
-              repulsion: state.mode === 'bipartite' ? 360 : 420,
-              edgeLength: state.mode === 'bipartite' ? [70, 140] : [90, 180],
-              gravity: 0.08
-            },
+            draggable: !isCooccurrence,
+            force: isCooccurrence
+              ? undefined
+              : {
+                  repulsion: 520,
+                  edgeLength: [80, 150],
+                  gravity: 0.08
+                },
+            lineStyle: isCooccurrence ? undefined : { curveness: 0.12 },
             emphasis: {
               focus: 'adjacency',
-              lineStyle: { width: 4 }
+              lineStyle: { width: 4, opacity: 0.95 }
             },
             data: nodes,
             links: links
